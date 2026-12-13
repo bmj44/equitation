@@ -1,0 +1,2323 @@
+<!DOCTYPE html>
+<html lang="fr" class="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover" />
+  <meta id="meta-theme-color" name="theme-color" content="#78350F" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Carnet Équestre — Mouzeil (44)</title>
+
+  <!-- Icône navigateur SVG thème Cuir & Prairie -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='24' fill='%23854D0E'/%3E%3Ctext x='50' y='67' font-size='54' text-anchor='middle' fill='white'%3E🐴%3C/text%3E%3C/svg%3E" />
+
+  <!-- Polices Google Fonts : Inter & Material Symbols Rounded -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Rounded:opsz,wght,FILL,GRAD@24,400,1,0" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            equestre: {
+              cream: '#FAF7F2',
+              linen: '#F3ECE1',
+              sand: '#E6DCCB',
+              leather: '#854D0E',
+              cognac: '#9A3412',
+              forest: '#1E4620',
+              sage: '#E7EFE8',
+              night: '#14100C',
+              nightCard: '#221B15',
+              nightBorder: '#3B2F24'
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    html, body {
+      font-family: 'Inter', system-ui, -apple-system, 'Roboto', sans-serif;
+      -webkit-tap-highlight-color: transparent;
+      touch-action: manipulation;
+      overflow-x: hidden;
+    }
+
+    /* Évite le zoom automatique iOS/Android sur focus d'un champ sur écrans étroits */
+    @media screen and (max-width: 639px) {
+      input[type="text"],
+      input[type="number"],
+      input[type="date"],
+      select,
+      textarea {
+        font-size: 16px !important;
+      }
+    }
+
+    .material-symbols-rounded {
+      font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      user-select: none;
+      -webkit-user-select: none;
+      display: inline-block;
+      line-height: 1;
+    }
+
+    .app-shell {
+      min-height: 100vh;
+      min-height: 100dvh;
+    }
+
+    .safe-top {
+      padding-top: max(0.875rem, env(safe-area-inset-top));
+    }
+
+    /* Espace généreux en bas pour la barre mobile + barre de gestes/boutons Samsung S9 */
+    .safe-bottom {
+      padding-bottom: max(6.5rem, calc(5.5rem + env(safe-area-inset-bottom)));
+    }
+
+    .safe-nav-bottom {
+      padding-bottom: max(0.625rem, env(safe-area-inset-bottom));
+    }
+
+    @keyframes slideUp {
+      from { transform: translateY(100%); opacity: 0.65; }
+      to { transform: translateY(0); opacity: 1; }
+    }
+    .modal-sheet {
+      animation: slideUp 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      max-height: 86vh;
+      max-height: 86dvh;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-6px); }
+      40%, 80% { transform: translateX(6px); }
+    }
+    .shake-anim {
+      animation: shake 0.35s ease-in-out;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="app-shell bg-[#FAF7F2] dark:bg-[#14100C] text-stone-900 dark:text-stone-100 antialiased selection:bg-amber-800 selection:text-white transition-colors duration-200">
+
+  <!-- Conteneur global centré (optimisé bords incurvés S9 en portrait) -->
+  <div class="max-w-3xl mx-auto app-shell flex flex-col relative">
+
+    <!-- ==================== NAVIGATION HAUTE ==================== -->
+    <nav aria-label="Navigation principale" class="flex items-center justify-between gap-1.5 px-4 sm:px-6 safe-top pt-3.5">
+      <div class="hidden sm:flex items-center gap-2">
+        <button type="button" data-tab="sorties" class="tab-btn-desktop flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-semibold transition">
+          <span class="material-symbols-rounded text-[20px]">route</span>
+          <span>Sorties</span>
+        </button>
+        <button type="button" data-tab="poneys" class="tab-btn-desktop flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-semibold transition">
+          <span class="material-symbols-rounded text-[20px]">pets</span>
+          <span>Mes Poneys</span>
+        </button>
+        <button type="button" data-tab="galerie" class="tab-btn-desktop flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-semibold transition">
+          <span class="material-symbols-rounded text-[20px]">photo_library</span>
+          <span>Galerie</span>
+        </button>
+        <button type="button" data-tab="alimentation" class="tab-btn-desktop flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-semibold transition">
+          <span class="material-symbols-rounded text-[20px]">grass</span>
+          <span>Alimentation</span>
+        </button>
+      </div>
+
+      <div class="flex items-center gap-1.5 w-full sm:w-auto justify-between sm:justify-end">
+        <!-- Bouton statut Défi Maths 6e -->
+        <button id="btn-open-math" type="button" aria-label="Défi mathématiques quotidien 6e"
+          class="flex items-center gap-1.5 px-3 py-2 rounded-2xl border text-xs font-semibold transition active:scale-95 min-h-[40px]">
+          <span id="math-nav-icon" class="material-symbols-rounded text-[18px]">calculate</span>
+          <span id="math-nav-label">Défi 6e</span>
+        </button>
+
+        <div class="flex items-center gap-1.5">
+          <!-- Bouton bascule thème Lin Clair / Écurie Nuit -->
+          <button id="btn-toggle-theme" type="button" aria-label="Changer le thème clair ou nuit" title="Mode Lin / Écurie nuit"
+            class="p-2 rounded-2xl bg-white dark:bg-[#221B15] hover:bg-[#F3ECE1] dark:hover:bg-[#31261D] border border-[#E6DCCB] dark:border-[#3B2F24] text-stone-700 dark:text-stone-200 transition active:scale-95 min-w-[40px] min-h-[40px] flex items-center justify-center">
+            <span id="theme-toggle-icon" class="material-symbols-rounded text-[19px]">dark_mode</span>
+          </button>
+
+          <!-- Bouton Sauvegarde / Export-Import -->
+          <button id="btn-open-backup" type="button" aria-label="Sauvegarde et restauration des données"
+            class="flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-2xl bg-white dark:bg-[#221B15] hover:bg-[#F3ECE1] dark:hover:bg-[#31261D] border border-[#E6DCCB] dark:border-[#3B2F24] text-xs font-semibold text-stone-700 dark:text-stone-200 transition active:scale-95 min-h-[40px]">
+            <span class="material-symbols-rounded text-[18px] text-[#854D0E] dark:text-amber-400">save</span>
+            <span>Sauvegarde</span>
+          </button>
+        </div>
+      </div>
+    </nav>
+
+    <!-- ==================== BANDEAU DE VERROUILLAGE MATHS 6E ==================== -->
+    <div id="math-lock-banner" class="hidden px-4 sm:px-6 pt-3.5">
+      <div class="rounded-3xl bg-gradient-to-r from-amber-900 via-[#854D0E] to-[#6B3E26] text-amber-50 p-3.5 sm:p-4 shadow-lg border border-amber-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div class="flex items-start gap-2.5">
+          <div class="w-9 h-9 rounded-2xl bg-amber-100/15 border border-amber-200/30 flex items-center justify-center shrink-0 mt-0.5">
+            <span class="material-symbols-rounded text-[20px] text-amber-200">lock</span>
+          </div>
+          <div class="space-y-0.5 min-w-0">
+            <p class="text-xs sm:text-sm font-bold text-white">Saisie verrouillée • Défi Maths 6e du jour</p>
+            <p class="text-[11px] sm:text-xs text-amber-100/90 leading-snug">
+              Résous l'exercice du jour pour débloquer l'ajout et la modification des sorties, poneys et rations.
+            </p>
+          </div>
+        </div>
+        <button id="btn-banner-solve-math" type="button"
+          class="px-4 py-2.5 rounded-2xl bg-amber-50 hover:bg-white text-[#6B3E26] text-xs font-extrabold shadow-sm transition active:scale-95 shrink-0 flex items-center justify-center gap-1.5 min-h-[42px]">
+          <span class="material-symbols-rounded text-[18px]">calculate</span>
+          <span>Faire l'exercice</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- ==================== CONTENU PRINCIPAL ==================== -->
+    <main class="flex-1 px-4 sm:px-6 pt-4 safe-bottom space-y-5">
+
+      <!-- ==================== ONGLET 1 : SORTIES D'ÉQUITATION ==================== -->
+      <section id="view-sorties" class="space-y-4 sm:space-y-5">
+        <div class="flex items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100 truncate">Journal des sorties</h2>
+            <p class="text-xs text-stone-600 dark:text-stone-400 truncate">Balades, carrière &amp; concours</p>
+          </div>
+          <button id="btn-new-sortie" type="button"
+            class="flex items-center gap-1 px-3.5 sm:px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#854D0E] to-[#6B3E26] hover:from-[#713F12] hover:to-[#54301D] text-amber-50 text-xs sm:text-sm font-semibold shadow-md transition active:scale-95 shrink-0 min-h-[42px]">
+            <span id="icon-new-sortie" class="material-symbols-rounded text-[19px]">add</span>
+            <span>Nouvelle sortie</span>
+          </button>
+        </div>
+
+        <!-- Statistiques rapides -->
+        <div class="grid grid-cols-3 gap-2 sm:gap-3">
+          <div class="bg-white dark:bg-[#221B15] rounded-2xl p-3 sm:p-3.5 border border-[#E6DCCB] dark:border-[#3B2F24]">
+            <div class="flex items-center gap-1 text-stone-600 dark:text-stone-400 text-[11px] font-medium">
+              <span class="material-symbols-rounded text-[16px] text-[#854D0E] dark:text-amber-400">event_available</span>
+              <span class="truncate">Sorties</span>
+            </div>
+            <p id="stat-sorties-count" class="text-lg sm:text-2xl font-extrabold text-stone-900 dark:text-white mt-1">0</p>
+          </div>
+
+          <div class="bg-white dark:bg-[#221B15] rounded-2xl p-3 sm:p-3.5 border border-[#E6DCCB] dark:border-[#3B2F24]">
+            <div class="flex items-center gap-1 text-stone-600 dark:text-stone-400 text-[11px] font-medium">
+              <span class="material-symbols-rounded text-[16px] text-[#234229] dark:text-emerald-400">schedule</span>
+              <span class="truncate">En selle</span>
+            </div>
+            <p id="stat-sorties-hours" class="text-lg sm:text-2xl font-extrabold text-stone-900 dark:text-white mt-1">0h</p>
+          </div>
+
+          <div class="bg-white dark:bg-[#221B15] rounded-2xl p-3 sm:p-3.5 border border-[#E6DCCB] dark:border-[#3B2F24]">
+            <div class="flex items-center gap-1 text-stone-600 dark:text-stone-400 text-[11px] font-medium">
+              <span class="material-symbols-rounded text-[16px] text-amber-700 dark:text-amber-400">distance</span>
+              <span class="truncate">Distance</span>
+            </div>
+            <p id="stat-sorties-km" class="text-lg sm:text-2xl font-extrabold text-stone-900 dark:text-white mt-1">0 km</p>
+          </div>
+        </div>
+
+        <!-- Filtres par poney et type de sortie -->
+        <div class="bg-[#F3ECE1] dark:bg-[#221B15] rounded-2xl p-3 border border-[#E6DCCB] dark:border-[#3B2F24]">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+            <div>
+              <label for="filter-sortie-pony" class="block text-[11px] font-semibold text-stone-700 dark:text-stone-300 mb-1">Filtrer par poney</label>
+              <select id="filter-sortie-pony"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-amber-700/50">
+                <option value="">Tous les poneys</option>
+              </select>
+            </div>
+            <div>
+              <label for="filter-sortie-type" class="block text-[11px] font-semibold text-stone-700 dark:text-stone-300 mb-1">Type de séance</label>
+              <select id="filter-sortie-type"
+                class="w-full px-3 py-2 rounded-xl bg-white dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-xs sm:text-sm font-medium text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-amber-700/50">
+                <option value="">Toutes les activités</option>
+                <option value="Balade">Balade</option>
+                <option value="Carrière">Carrière</option>
+                <option value="Obstacle">Obstacle</option>
+                <option value="Dressage">Dressage</option>
+                <option value="Longe">Longe</option>
+                <option value="Concours">Concours</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <!-- Liste des sorties -->
+        <div id="sorties-list" class="space-y-3"></div>
+      </section>
+
+      <!-- ==================== ONGLET 2 : MES PONEYS ==================== -->
+      <section id="view-poneys" class="hidden space-y-4 sm:space-y-5">
+        <div class="flex items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100 truncate">Mes Poneys</h2>
+            <p class="text-xs text-stone-600 dark:text-stone-400 truncate">Fiches, photos &amp; suivi de soins</p>
+          </div>
+          <button id="btn-new-pony" type="button"
+            class="flex items-center gap-1 px-3.5 sm:px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#854D0E] to-[#6B3E26] hover:from-[#713F12] hover:to-[#54301D] text-amber-50 text-xs sm:text-sm font-semibold shadow-md transition active:scale-95 shrink-0 min-h-[42px]">
+            <span id="icon-new-pony" class="material-symbols-rounded text-[19px]">add</span>
+            <span>Ajouter</span>
+          </button>
+        </div>
+
+        <div id="poneys-list" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5"></div>
+      </section>
+
+      <!-- ==================== ONGLET 3 : GALERIE DES PONEYS ==================== -->
+      <section id="view-galerie" class="hidden space-y-4 sm:space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100 truncate">Galerie des Poneys</h2>
+            <p class="text-xs text-stone-600 dark:text-stone-400">
+              <span id="gallery-total-count" class="font-semibold text-[#854D0E] dark:text-amber-400">0 photo</span> • Souvenirs de l'écurie
+            </p>
+          </div>
+
+          <div class="flex items-center gap-2">
+            <select id="filter-gallery-pony" aria-label="Filtrer la galerie par poney"
+              class="px-3 py-2 rounded-2xl bg-white dark:bg-[#221B15] border border-[#E6DCCB] dark:border-[#3B2F24] text-xs font-semibold text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-amber-700/50">
+              <option value="">Tous les poneys</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Grille des photos de tous les poneys -->
+        <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3"></div>
+      </section>
+
+      <!-- ==================== ONGLET 4 : ALIMENTATION (RATIONS) ==================== -->
+      <section id="view-alimentation" class="hidden space-y-4 sm:space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="min-w-0">
+            <h2 class="text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-100 truncate">Alimentation &amp; Rations</h2>
+            <p class="text-xs text-stone-600 dark:text-stone-400">Suivi quotidien • <span id="feeding-today-label" class="font-semibold text-[#234229] dark:text-emerald-400">Aujourd'hui</span></p>
+          </div>
+          <button id="btn-reset-feeding" type="button"
+            class="flex items-center gap-1 px-3 py-2 rounded-xl bg-white dark:bg-[#221B15] hover:bg-[#F3ECE1] dark:hover:bg-[#31261D] border border-[#E6DCCB] dark:border-[#3B2F24] text-xs font-semibold text-stone-700 dark:text-stone-200 transition active:scale-95 min-h-[38px]">
+            <span class="material-symbols-rounded text-[16px]">restart_alt</span>
+            <span>Réinitialiser</span>
+          </button>
+        </div>
+
+        <!-- Barre de progression des repas du jour -->
+        <div class="bg-[#E7EFE8] dark:bg-[#1A261C] rounded-2xl p-3.5 sm:p-4 border border-emerald-800/20 dark:border-emerald-700/30 flex items-center justify-between gap-3">
+          <div class="space-y-1.5 flex-1 min-w-0">
+            <div class="flex items-center justify-between gap-2 text-xs font-bold text-[#1E4620] dark:text-emerald-200">
+              <span class="truncate">Distribution du jour</span>
+              <span id="feeding-progress-text" class="shrink-0">0 / 0 poney nourri</span>
+            </div>
+            <div class="w-full h-2.5 rounded-full bg-white/90 dark:bg-[#14100C] overflow-hidden">
+              <div id="feeding-progress-bar" class="h-full bg-gradient-to-r from-[#2E6F32] to-[#1E4620] rounded-full transition-all duration-300" style="width: 0%"></div>
+            </div>
+          </div>
+          <span class="material-symbols-rounded text-3xl text-[#1E4620] dark:text-emerald-400 shrink-0">psychiatry</span>
+        </div>
+
+        <div id="alimentation-list" class="space-y-3.5"></div>
+      </section>
+
+    </main>
+
+    <!-- ==================== BARRE DE NAVIGATION MOBILE FIXE EN BAS ==================== -->
+    <nav aria-label="Navigation mobile" class="sm:hidden fixed bottom-0 inset-x-0 z-30 bg-[#FAF7F2] dark:bg-[#14100C] border-t border-[#E6DCCB] dark:border-[#3B2F24] px-2 pt-1.5 safe-nav-bottom shadow-[0_-4px_16px_rgba(107,62,38,0.08)]">
+      <div class="max-w-md mx-auto grid grid-cols-4 gap-1">
+        <button type="button" data-tab="sorties" class="tab-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-2xl transition active:scale-95 min-h-[48px]">
+          <span class="material-symbols-rounded text-[21px]">route</span>
+          <span class="text-[10px] font-semibold mt-0.5">Sorties</span>
+        </button>
+        <button type="button" data-tab="poneys" class="tab-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-2xl transition active:scale-95 min-h-[48px]">
+          <span class="material-symbols-rounded text-[21px]">pets</span>
+          <span class="text-[10px] font-semibold mt-0.5">Poneys</span>
+        </button>
+        <button type="button" data-tab="galerie" class="tab-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-2xl transition active:scale-95 min-h-[48px]">
+          <span class="material-symbols-rounded text-[21px]">photo_library</span>
+          <span class="text-[10px] font-semibold mt-0.5">Galerie</span>
+        </button>
+        <button type="button" data-tab="alimentation" class="tab-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-2xl transition active:scale-95 min-h-[48px]">
+          <span class="material-symbols-rounded text-[21px]">grass</span>
+          <span class="text-[10px] font-semibold mt-0.5">Rations</span>
+        </button>
+      </div>
+    </nav>
+
+  </div>
+
+  <!-- Input fichier caché pour l'ajout rapide de photo depuis une carte poney -->
+  <input id="quick-pony-photo-input" type="file" accept="image/*" multiple class="hidden" />
+
+  <!-- ==================== MODALE 0 : DÉFI MATHÉMATIQUES QUOTIDIEN (NIVEAU 6E) ==================== -->
+  <div id="modal-math" class="hidden fixed inset-0 z-50 bg-stone-950/70 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div id="modal-math-card" class="modal-sheet w-full max-w-lg bg-white dark:bg-[#221B15] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-[#E6DCCB] dark:border-[#3B2F24]">
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 bg-[#F3ECE1] dark:bg-[#1B1510] border-b border-[#E6DCCB] dark:border-[#3B2F24] flex items-center justify-between">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-9 h-9 rounded-2xl bg-[#854D0E] text-amber-50 flex items-center justify-center shrink-0">
+            <span class="material-symbols-rounded text-[20px]">calculate</span>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100 truncate">Défi Maths • Niveau 6e</h3>
+            <p id="math-date-subtitle" class="text-[11px] text-stone-600 dark:text-stone-400 truncate">Exercice quotidien obligatoire</p>
+          </div>
+        </div>
+        <button type="button" data-close-modal="modal-math" class="p-2 rounded-full hover:bg-stone-200/70 dark:hover:bg-[#31261D] text-stone-600 dark:text-stone-300 min-w-[40px] min-h-[40px] flex items-center justify-center">
+          <span class="material-symbols-rounded text-[20px]">close</span>
+        </button>
+      </div>
+
+      <div class="p-4 sm:p-5 overflow-y-auto space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <span id="math-topic-badge" class="px-3 py-1 rounded-xl bg-[#E7EFE8] dark:bg-[#1A261C] text-[#1E4620] dark:text-emerald-300 font-bold border border-emerald-800/20">
+            Nombres décimaux
+          </span>
+          <span id="math-streak-badge" class="px-3 py-1 rounded-xl bg-[#FAF7F2] dark:bg-[#14100C] text-[#854D0E] dark:text-amber-400 font-bold border border-[#E6DCCB] dark:border-[#3B2F24]">
+            🔥 0 jour validé
+          </span>
+        </div>
+
+        <div class="rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] p-3.5 sm:p-4 border border-[#E6DCCB] dark:border-[#3B2F24] space-y-1.5">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">Énoncé du jour</p>
+          <p id="math-question-text" class="text-sm sm:text-base font-semibold text-stone-900 dark:text-stone-100 leading-relaxed"></p>
+        </div>
+
+        <div id="math-hint-box" class="hidden rounded-2xl bg-amber-50 dark:bg-amber-950/40 p-3.5 border border-amber-700/25 text-xs text-amber-950 dark:text-amber-200 leading-relaxed">
+          <span class="font-bold block mb-0.5">💡 Coup de pouce (méthode 6e) :</span>
+          <span id="math-hint-text"></span>
+        </div>
+
+        <form id="form-math-daily" class="space-y-3">
+          <div>
+            <label for="math-answer-input" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1.5">
+              Ta réponse <span id="math-unit-label" class="text-[#854D0E] dark:text-amber-400 font-bold"></span> :
+            </label>
+            <div class="flex gap-2">
+              <input id="math-answer-input" type="text" inputmode="decimal" autocomplete="off" required
+                placeholder="Écris le nombre trouvé..."
+                class="flex-1 min-w-0 px-3.5 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-base font-bold text-stone-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-amber-700/60" />
+              <button id="btn-math-hint" type="button"
+                class="px-3.5 py-2.5 rounded-2xl bg-[#F3ECE1] dark:bg-[#31261D] hover:bg-stone-200 text-stone-700 dark:text-stone-200 text-xs font-semibold transition shrink-0">
+                Indice
+              </button>
+            </div>
+          </div>
+
+          <div id="math-feedback" class="hidden rounded-2xl p-3 text-xs font-semibold"></div>
+
+          <div class="pt-1 flex gap-2.5">
+            <button type="button" data-close-modal="modal-math"
+              class="flex-1 py-3 rounded-2xl bg-[#F3ECE1] dark:bg-[#31261D] hover:bg-stone-200 text-stone-700 dark:text-stone-200 text-sm font-semibold transition min-h-[44px]">
+              Plus tard
+            </button>
+            <button id="btn-submit-math" type="submit"
+              class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-[#2E6F32] to-[#1E4620] hover:from-[#245928] hover:to-[#163618] text-amber-50 text-sm font-semibold shadow-md transition active:scale-[0.98] min-h-[44px]">
+              Valider
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE 1 : AJOUT / ÉDITION SORTIE ==================== -->
+  <div id="modal-sortie" class="hidden fixed inset-0 z-50 bg-stone-950/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-sheet w-full max-w-lg bg-white dark:bg-[#221B15] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-[#E6DCCB] dark:border-[#3B2F24]">
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 bg-[#F3ECE1] dark:bg-[#1B1510] border-b border-[#E6DCCB] dark:border-[#3B2F24] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-rounded text-[#854D0E] dark:text-amber-400">route</span>
+          <h3 id="modal-sortie-title" class="text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100">Nouvelle sortie</h3>
+        </div>
+        <button type="button" data-close-modal="modal-sortie" class="p-2 rounded-full hover:bg-stone-200/70 dark:hover:bg-[#31261D] text-stone-600 dark:text-stone-300 min-w-[40px] min-h-[40px] flex items-center justify-center">
+          <span class="material-symbols-rounded text-[20px]">close</span>
+        </button>
+      </div>
+
+      <form id="form-sortie" class="p-4 sm:p-5 overflow-y-auto space-y-3.5">
+        <input type="hidden" id="sortie-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="sortie-pony" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Poney monté *</label>
+            <select id="sortie-pony" required
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-700/50"></select>
+          </div>
+          <div>
+            <label for="sortie-date" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Date de la sortie *</label>
+            <input id="sortie-date" type="date" required
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-700/50" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="sortie-type" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Activité *</label>
+            <select id="sortie-type" required
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-700/50">
+              <option value="Balade">Balade</option>
+              <option value="Carrière">Carrière</option>
+              <option value="Obstacle">Obstacle</option>
+              <option value="Dressage">Dressage</option>
+              <option value="Longe">Longe</option>
+              <option value="Concours">Concours</option>
+            </select>
+          </div>
+          <div>
+            <label for="sortie-gait" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Allure dominante</label>
+            <select id="sortie-gait"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-700/50">
+              <option value="Pas & Trot">Pas &amp; Trot</option>
+              <option value="Pas calme">Pas calme</option>
+              <option value="Trotting actif">Trotting actif</option>
+              <option value="Trois allures (Pas/Trot/Galop)">Trois allures (Pas/Trot/Galop)</option>
+              <option value="Travail sur le plat">Travail sur le plat</option>
+              <option value="Enchaînement d'obstacles">Enchaînement d'obstacles</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="sortie-duration" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Durée (min) *</label>
+            <input id="sortie-duration" type="number" min="5" max="600" step="5" value="45" required
+              class="w-full px-2.5 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-700/50" />
+          </div>
+          <div>
+            <label for="sortie-distance" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Dist. (km)</label>
+            <input id="sortie-distance" type="number" min="0" max="150" step="0.1" value="5.0"
+              class="w-full px-2.5 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-700/50" />
+          </div>
+          <div>
+            <label for="sortie-weather" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Météo</label>
+            <select id="sortie-weather"
+              class="w-full px-2 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-700/50">
+              <option value="Ensoleillé">☀️ Soleil</option>
+              <option value="Nuageux">⛅ Nuageux</option>
+              <option value="Frais / Sec">🍃 Frais</option>
+              <option value="Pluie fine">🌧️ Pluie</option>
+              <option value="Venteux">💨 Venteux</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="sortie-notes" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Notes de séance &amp; sensations</label>
+          <textarea id="sortie-notes" rows="3" placeholder="Ex: Super calme sur les chemins de Mouzeil..."
+            class="w-full p-3.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm focus:outline-none focus:ring-2 focus:ring-amber-700/50 resize-none"></textarea>
+        </div>
+
+        <div class="pt-1.5 flex gap-2.5">
+          <button type="button" data-close-modal="modal-sortie"
+            class="flex-1 py-3 rounded-2xl bg-[#F3ECE1] dark:bg-[#31261D] hover:bg-stone-200 text-stone-700 dark:text-stone-200 text-sm font-semibold transition min-h-[44px]">
+            Annuler
+          </button>
+          <button type="submit"
+            class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-[#854D0E] to-[#6B3E26] hover:from-[#713F12] hover:to-[#54301D] text-amber-50 text-sm font-semibold shadow-md transition active:scale-[0.98] min-h-[44px]">
+            Enregistrer
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE 2 : AJOUT / ÉDITION PONEY ==================== -->
+  <div id="modal-pony" class="hidden fixed inset-0 z-50 bg-stone-950/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-sheet w-full max-w-lg bg-white dark:bg-[#221B15] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-[#E6DCCB] dark:border-[#3B2F24]">
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 bg-[#F3ECE1] dark:bg-[#1B1510] border-b border-[#E6DCCB] dark:border-[#3B2F24] flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="material-symbols-rounded text-[#854D0E] dark:text-amber-400">pets</span>
+          <h3 id="modal-pony-title" class="text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100">Fiche poney</h3>
+        </div>
+        <button type="button" data-close-modal="modal-pony" class="p-2 rounded-full hover:bg-stone-200/70 dark:hover:bg-[#31261D] text-stone-600 dark:text-stone-300 min-w-[40px] min-h-[40px] flex items-center justify-center">
+          <span class="material-symbols-rounded text-[20px]">close</span>
+        </button>
+      </div>
+
+      <form id="form-pony" class="p-4 sm:p-5 overflow-y-auto space-y-3.5">
+        <input type="hidden" id="pony-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="pony-name" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Nom du poney *</label>
+            <input id="pony-name" type="text" required placeholder="Ex: Noisette"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-700/50" />
+          </div>
+          <div>
+            <label for="pony-breed" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Robe &amp; Race *</label>
+            <input id="pony-breed" type="text" required placeholder="Ex: Bai • Connemara"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-700/50" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2">
+          <div>
+            <label for="pony-birth" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Naissance</label>
+            <input id="pony-birth" type="number" min="1990" max="2026" placeholder="2016"
+              class="w-full px-2.5 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-700/50" />
+          </div>
+          <div>
+            <label for="pony-height" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Taille (cm)</label>
+            <input id="pony-height" type="number" min="70" max="175" placeholder="142"
+              class="w-full px-2.5 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-700/50" />
+          </div>
+          <div>
+            <label for="pony-badge" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Icône</label>
+            <select id="pony-badge"
+              class="w-full px-2 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-700/50">
+              <option value="🐴">🐴 Bai</option>
+              <option value="🐎">🐎 Noir</option>
+              <option value="🦄">🦄 Gris</option>
+              <option value="🌾">🌾 Shetland</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="pony-temperament" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Caractère &amp; Niveau</label>
+          <input id="pony-temperament" type="text" placeholder="Ex: Franc et volontaire • Galop 4+"
+            class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-amber-700/50" />
+        </div>
+
+        <div>
+          <label for="pony-care" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Notes de soins (maréchal, vaccins, ostéo)</label>
+          <textarea id="pony-care" rows="2" placeholder="Ex: Ferrure toutes les 6 semaines..."
+            class="w-full p-3.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm focus:outline-none focus:ring-2 focus:ring-amber-700/50 resize-none"></textarea>
+        </div>
+
+        <!-- Section Photos du Poney dans la modale d'édition -->
+        <div class="rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] p-3.5 border border-[#E6DCCB] dark:border-[#3B2F24] space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <span class="text-xs font-bold text-stone-900 dark:text-stone-100 flex items-center gap-1.5">
+                <span class="material-symbols-rounded text-[18px] text-[#854D0E] dark:text-amber-400">photo_camera</span>
+                <span>Photos</span>
+              </span>
+              <p class="text-[11px] text-stone-600 dark:text-stone-400 truncate">Ajoutées à la Galerie</p>
+            </div>
+            <label class="cursor-pointer inline-flex items-center gap-1 px-3 py-2 rounded-xl bg-[#234229] hover:bg-[#1A331F] text-amber-50 text-xs font-semibold transition active:scale-95 shrink-0 min-h-[38px]">
+              <span class="material-symbols-rounded text-[16px]">add_a_photo</span>
+              <span>Importer</span>
+              <input id="modal-pony-photo-input" type="file" accept="image/*" multiple class="hidden" />
+            </label>
+          </div>
+
+          <div id="modal-pony-photos-preview" class="grid grid-cols-3 gap-2"></div>
+        </div>
+
+        <div class="pt-1.5 flex gap-2">
+          <button type="button" id="btn-delete-pony-inside" class="hidden px-3.5 py-3 rounded-2xl bg-red-100 hover:bg-red-200 text-red-800 text-sm font-semibold transition min-h-[44px]">
+            Suppr.
+          </button>
+          <button type="button" data-close-modal="modal-pony"
+            class="flex-1 py-3 rounded-2xl bg-[#F3ECE1] dark:bg-[#31261D] hover:bg-stone-200 text-stone-700 dark:text-stone-200 text-sm font-semibold transition min-h-[44px]">
+            Annuler
+          </button>
+          <button type="submit"
+            class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-[#854D0E] to-[#6B3E26] hover:from-[#713F12] hover:to-[#54301D] text-amber-50 text-sm font-semibold shadow-md transition active:scale-[0.98] min-h-[44px]">
+            Enregistrer
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE 3 : ÉDITION ALIMENTATION (RATION) ==================== -->
+  <div id="modal-ration" class="hidden fixed inset-0 z-50 bg-stone-950/60 flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="modal-sheet w-full max-w-lg bg-white dark:bg-[#221B15] rounded-t-3xl sm:rounded-3xl shadow-2xl flex flex-col overflow-hidden border border-[#E6DCCB] dark:border-[#3B2F24]">
+      <div class="px-4 sm:px-5 py-3.5 sm:py-4 bg-[#F3ECE1] dark:bg-[#1B1510] border-b border-[#E6DCCB] dark:border-[#3B2F24] flex items-center justify-between">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="material-symbols-rounded text-[#234229] dark:text-emerald-400">grass</span>
+          <h3 id="modal-ration-title" class="text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100 truncate">Ration de ...</h3>
+        </div>
+        <button type="button" data-close-modal="modal-ration" class="p-2 rounded-full hover:bg-stone-200/70 dark:hover:bg-[#31261D] text-stone-600 dark:text-stone-300 min-w-[40px] min-h-[40px] flex items-center justify-center">
+          <span class="material-symbols-rounded text-[20px]">close</span>
+        </button>
+      </div>
+
+      <form id="form-ration" class="p-4 sm:p-5 overflow-y-auto space-y-3.5">
+        <input type="hidden" id="ration-pony-id" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="ration-morning" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Ration du matin</label>
+            <input id="ration-morning" type="text" placeholder="Ex: 1,5 L floconnés sans avoine"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700/50" />
+          </div>
+          <div>
+            <label for="ration-evening" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Ration du soir</label>
+            <input id="ration-evening" type="text" placeholder="Ex: 1,5 L floconnés"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700/50" />
+          </div>
+        </div>
+
+        <div>
+          <label for="ration-hay" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Foin (quantité &amp; type)</label>
+          <input id="ration-hay" type="text" placeholder="Ex: 6 kg/jour en filet à foin"
+            class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700/50" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="ration-supplements" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Compléments / Sel</label>
+            <input id="ration-supplements" type="text" placeholder="Ex: CMV, pierre à sel"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700/50" />
+          </div>
+          <div>
+            <label for="ration-pasture" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Accès pâture / Herbe</label>
+            <select id="ration-pasture"
+              class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700/50">
+              <option value="Pâture journée complète">Pâture journée complète</option>
+              <option value="Demi-journée au pré">Demi-journée au pré</option>
+              <option value="Paddock avec foin à volonté">Paddock avec foin à volonté</option>
+              <option value="Accès herbe limité (panier)">Accès herbe limité (panier)</option>
+              <option value="Box & sorties paddock">Box &amp; sorties paddock</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="pt-1.5 flex gap-2.5">
+          <button type="button" data-close-modal="modal-ration"
+            class="flex-1 py-3 rounded-2xl bg-[#F3ECE1] dark:bg-[#31261D] hover:bg-stone-200 text-stone-700 dark:text-stone-200 text-sm font-semibold transition min-h-[44px]">
+            Annuler
+          </button>
+          <button type="submit"
+            class="flex-1 py-3 rounded-2xl bg-gradient-to-r from-[#2E6F32] to-[#1E4620] hover:from-[#245928] hover:to-[#163618] text-amber-50 text-sm font-semibold shadow-md transition active:scale-[0.98] min-h-[44px]">
+            Enregistrer
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE 4 : SAUVEGARDE / EXPORT / IMPORT ==================== -->
+  <div id="modal-backup" class="hidden fixed inset-0 z-50 bg-stone-950/60 flex items-center justify-center p-4">
+    <div class="w-full max-w-sm bg-white dark:bg-[#221B15] rounded-3xl p-5 shadow-2xl space-y-4 border border-[#E6DCCB] dark:border-[#3B2F24]">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-10 h-10 rounded-2xl bg-[#F3ECE1] dark:bg-[#31261D] text-[#854D0E] dark:text-amber-400 flex items-center justify-center">
+            <span class="material-symbols-rounded text-[22px]">folder_zip</span>
+          </div>
+          <div>
+            <h3 class="text-base font-bold text-stone-900 dark:text-stone-100">Sauvegarde locale</h3>
+            <p class="text-[11px] text-stone-600 dark:text-stone-400">Mouzeil (44) • Stockage navigateur</p>
+          </div>
+        </div>
+        <button type="button" data-close-modal="modal-backup" class="p-1.5 rounded-full hover:bg-stone-200/70 dark:hover:bg-[#31261D] text-stone-600 dark:text-stone-300 min-w-[38px] min-h-[38px] flex items-center justify-center">
+          <span class="material-symbols-rounded text-[18px]">close</span>
+        </button>
+      </div>
+
+      <p class="text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
+        Toutes vos sorties, fiches poneys, photos, rations et réussites maths sont enregistrées sur cet appareil.
+      </p>
+
+      <div class="space-y-2.5">
+        <button id="btn-export-json" type="button"
+          class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-[#854D0E] to-[#6B3E26] hover:from-[#713F12] hover:to-[#54301D] text-amber-50 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 shadow-sm transition active:scale-95 min-h-[44px]">
+          <span class="material-symbols-rounded text-[18px]">download</span>
+          <span>Exporter mon carnet (.json)</span>
+        </button>
+
+        <label class="w-full py-3 px-4 rounded-2xl bg-[#F3ECE1] dark:bg-[#31261D] hover:bg-stone-200 text-stone-800 dark:text-stone-100 text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 cursor-pointer transition min-h-[44px]">
+          <span class="material-symbols-rounded text-[18px]">upload</span>
+          <span>Importer une sauvegarde (.json)</span>
+          <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE 5 : CONFIRMATION DE SUPPRESSION ==================== -->
+  <div id="modal-confirm-delete" class="hidden fixed inset-0 z-50 bg-stone-950/60 flex items-center justify-center p-4">
+    <div class="w-full max-w-xs bg-white dark:bg-[#221B15] rounded-3xl p-5 shadow-2xl space-y-4 border border-[#E6DCCB] dark:border-[#3B2F24]">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-2xl bg-red-100 dark:bg-red-950 text-red-700 flex items-center justify-center shrink-0">
+          <span class="material-symbols-rounded">delete_forever</span>
+        </div>
+        <div>
+          <h3 id="confirm-delete-title" class="text-base font-bold text-stone-900 dark:text-stone-100">Supprimer cet élément ?</h3>
+          <p id="confirm-delete-desc" class="text-xs text-stone-600 dark:text-stone-400">Cette action est définitive.</p>
+        </div>
+      </div>
+      <div class="flex gap-2">
+        <button type="button" data-close-modal="modal-confirm-delete"
+          class="flex-1 py-2.5 rounded-2xl bg-[#F3ECE1] dark:bg-[#31261D] hover:bg-stone-200 text-xs font-semibold text-stone-700 dark:text-stone-200 min-h-[42px]">
+          Annuler
+        </button>
+        <button id="btn-execute-delete" type="button"
+          class="flex-1 py-2.5 rounded-2xl bg-red-700 hover:bg-red-800 text-white text-xs font-semibold min-h-[42px]">
+          Supprimer
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODALE 6 : VISIONNEUSE PLEIN ÉCRAN (LIGHTBOX) ==================== -->
+  <div id="modal-lightbox" class="hidden fixed inset-0 z-50 bg-stone-950/95 flex flex-col justify-between p-4 sm:p-6">
+    <div class="flex items-center justify-between gap-2 text-amber-50 max-w-4xl w-full mx-auto">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="lightbox-pony-badge" class="w-10 h-10 rounded-2xl bg-amber-100/15 border border-amber-200/25 flex items-center justify-center text-xl shrink-0">🐴</span>
+        <div class="min-w-0">
+          <h3 id="lightbox-pony-name" class="text-sm sm:text-base font-bold truncate">Nom du poney</h3>
+          <p id="lightbox-pony-sub" class="text-xs text-amber-200/85 truncate">Robe • Date</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <button id="btn-lightbox-delete" type="button" aria-label="Supprimer cette photo"
+          class="p-2.5 rounded-2xl bg-red-700/85 hover:bg-red-700 text-white transition active:scale-95 min-w-[42px] min-h-[42px] flex items-center justify-center">
+          <span class="material-symbols-rounded text-[20px]">delete</span>
+        </button>
+        <button type="button" data-close-modal="modal-lightbox" aria-label="Fermer la visionneuse"
+          class="p-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white transition active:scale-95 min-w-[42px] min-h-[42px] flex items-center justify-center">
+          <span class="material-symbols-rounded text-[20px]">close</span>
+        </button>
+      </div>
+    </div>
+
+    <div class="relative flex-1 flex items-center justify-center my-3 max-w-4xl w-full mx-auto min-h-0">
+      <button id="btn-lightbox-prev" type="button" aria-label="Photo précédente"
+        class="absolute left-1 sm:left-2 z-10 p-2.5 rounded-full bg-black/55 hover:bg-black/75 text-amber-50 border border-amber-200/25 transition active:scale-90 min-w-[42px] min-h-[42px] flex items-center justify-center">
+        <span class="material-symbols-rounded text-[24px]">chevron_left</span>
+      </button>
+
+      <img id="lightbox-img" src="" alt="Photo poney"
+        class="max-h-[68vh] max-w-full object-contain rounded-3xl shadow-2xl border border-amber-200/20" />
+
+      <button id="btn-lightbox-next" type="button" aria-label="Photo suivante"
+        class="absolute right-1 sm:right-2 z-10 p-2.5 rounded-full bg-black/55 hover:bg-black/75 text-amber-50 border border-amber-200/25 transition active:scale-90 min-w-[42px] min-h-[42px] flex items-center justify-center">
+        <span class="material-symbols-rounded text-[24px]">chevron_right</span>
+      </button>
+    </div>
+
+    <div class="max-w-xl w-full mx-auto text-center text-amber-50 space-y-1">
+      <p id="lightbox-caption" class="text-sm font-medium text-amber-50"></p>
+      <p id="lightbox-counter" class="text-[11px] text-amber-200/80 font-semibold">1 / 1</p>
+    </div>
+  </div>
+
+  <!-- ==================== NOTIFICATION TOAST ==================== -->
+  <div id="toast" class="pointer-events-none opacity-0 translate-y-4 fixed bottom-24 sm:bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#362115] dark:bg-amber-100 text-amber-50 dark:text-stone-900 px-4 py-2.5 rounded-2xl text-xs font-semibold shadow-xl border border-amber-200/20 transition-all duration-300 max-w-[90vw] truncate">
+    Action effectuée
+  </div>
+
+  <!-- ==================== LOGIQUE JAVASCRIPT ==================== -->
+  <script>
+    const STORAGE_KEY = 'carnet_equestre_mouzeil_v1';
+    const THEME_STORAGE_KEY = 'carnet_equestre_theme_v1';
+
+    const state = {
+      activeTab: 'sorties',
+      ponies: [],
+      sorties: [],
+      feedingStatus: {},
+      mathCompletedDates: {},
+      pendingActionAfterMath: null,
+      filterPonyId: '',
+      filterType: '',
+      filterGalleryPonyId: '',
+      quickUploadPonyId: null,
+      modalDraftPhotos: [],
+      lightboxItems: [],
+      lightboxIndex: 0,
+      pendingDelete: null,
+      darkMode: false
+    };
+
+    // -------------------- DÉFI MATHÉMATIQUES QUOTIDIEN (NIVEAU 6E) --------------------
+    function hashDateKey(dateKey) {
+      let h = 2166136261;
+      for (let i = 0; i < dateKey.length; i++) {
+        h ^= dateKey.charCodeAt(i);
+        h = Math.imul(h, 16777619);
+      }
+      return h >>> 0;
+    }
+
+    function createSeededRng(seed) {
+      let s = seed >>> 0;
+      return function () {
+        s = (Math.imul(1664525, s) + 1013904223) >>> 0;
+        return s / 4294967296;
+      };
+    }
+
+    function getDailyMathExercise(dateKey = toDateKey(new Date())) {
+      const rng = createSeededRng(hashDateKey(dateKey));
+      const randInt = (min, max) => Math.floor(rng() * (max - min + 1)) + min;
+      const typeIndex = randInt(0, 6);
+
+      switch (typeIndex) {
+        case 0: {
+          const a = randInt(6, 18);
+          const b = randInt(3, 9);
+          const c = randInt(4, 12);
+          return {
+            topic: 'Priorités opératoires',
+            question: `Calcule en respectant les priorités opératoires : ${a} + ${b} × ${c}`,
+            answer: a + b * c,
+            unit: '',
+            hint: `En 6e, la multiplication est prioritaire sur l'addition : commence par calculer ${b} × ${c}, puis ajoute ${a}.`
+          };
+        }
+        case 1: {
+          const denoms = [3, 4, 5];
+          const d = denoms[randInt(0, denoms.length - 1)];
+          const num = randInt(2, d - 1);
+          const mult = randInt(4, 12);
+          const total = d * mult;
+          return {
+            topic: 'Fractions',
+            question: `Un sac contient ${total} kg de granulés pour les poneys. On en distribue les ${num}/${d}. Quelle masse de granulés a-t-on distribuée ?`,
+            answer: num * mult,
+            unit: 'kg',
+            hint: `Divise d'abord ${total} par ${d} pour trouver 1/${d}, puis multiplie le résultat par ${num}.`
+          };
+        }
+        case 2: {
+          const prix = randInt(12, 38) + 0.5;
+          const qty = randInt(3, 6);
+          const ans = Number((prix * qty).toFixed(2));
+          return {
+            topic: 'Nombres décimaux',
+            question: `Un sac de foin coûte ${String(prix).replace('.', ',')} €. Combien coûtent ${qty} sacs de foin ?`,
+            answer: ans,
+            unit: '€',
+            hint: `Pose la multiplication ${String(prix).replace('.', ',')} × ${qty} sans oublier la virgule au résultat.`
+          };
+        }
+        case 3: {
+          const L = randInt(18, 45);
+          const l = randInt(9, L - 4);
+          return {
+            topic: 'Périmètres & Géométrie',
+            question: `Un paddock rectangulaire mesure ${L} m de longueur et ${l} m de largeur. Quelle longueur de clôture faut-il pour en faire tout le tour ?`,
+            answer: 2 * (L + l),
+            unit: 'm',
+            hint: `Le périmètre d'un rectangle vaut 2 × (Longueur + largeur), soit 2 × (${L} + ${l}).`
+          };
+        }
+        case 4: {
+          const kmWhole = randInt(2, 8);
+          const kmDec = randInt(1, 9) * 100;
+          const kmVal = kmWhole + kmDec / 1000;
+          return {
+            topic: 'Conversions de grandeurs',
+            question: `Lors d'une balade autour de Mouzeil, tu as parcouru ${String(kmVal).replace('.', ',')} km. Convertis cette distance en mètres.`,
+            answer: Math.round(kmVal * 1000),
+            unit: 'm',
+            hint: `1 km = 1 000 m. Décale la virgule de 3 rangs vers la droite.`
+          };
+        }
+        case 5: {
+          const h = randInt(1, 3);
+          const m = [15, 20, 25, 35, 40, 45, 50][randInt(0, 6)];
+          return {
+            topic: 'Calculs de durées',
+            question: `Une séance d'équitation et de pansage dure ${h} h ${m} min. Exprime cette durée uniquement en minutes.`,
+            answer: h * 60 + m,
+            unit: 'min',
+            hint: `1 heure = 60 minutes. Calcule (${h} × 60) + ${m}.`
+          };
+        }
+        default: {
+          const cote = randInt(6, 15);
+          return {
+            topic: 'Aires',
+            question: `Un abri de prairie a la forme d'un carré de ${cote} m de côté. Quelle est son aire en m² ?`,
+            answer: cote * cote,
+            unit: 'm²',
+            hint: `L'aire d'un carré se calcule en faisant côté × côté, soit ${cote} × ${cote}.`
+          };
+        }
+      }
+    }
+
+    function isTodayMathSolved() {
+      const todayKey = toDateKey(new Date());
+      return Boolean(state.mathCompletedDates[todayKey]);
+    }
+
+    function getMathStreakCount() {
+      return Object.values(state.mathCompletedDates).filter(Boolean).length;
+    }
+
+    function parseFrenchNumber(raw) {
+      if (typeof raw !== 'string') return NaN;
+      const cleaned = raw.trim().replace(/\s+/g, '').replace(',', '.');
+      if (!cleaned || !/^-?\d+(\.\d+)?$/.test(cleaned)) return NaN;
+      return Number(cleaned);
+    }
+
+    function updateMathGuardUI() {
+      const solved = isTodayMathSolved();
+      const navBtn = document.getElementById('btn-open-math');
+      const navIcon = document.getElementById('math-nav-icon');
+      const navLabel = document.getElementById('math-nav-label');
+      const banner = document.getElementById('math-lock-banner');
+
+      if (solved) {
+        navBtn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-[#E7EFE8] dark:bg-[#1A261C] border border-emerald-700/30 text-xs font-semibold text-[#1E4620] dark:text-emerald-300 transition active:scale-95 min-h-[40px]';
+        navIcon.textContent = 'check_circle';
+        navLabel.textContent = 'Maths 6e ✓';
+        banner.classList.add('hidden');
+      } else {
+        navBtn.className = 'flex items-center gap-1.5 px-3 py-2 rounded-2xl bg-amber-100 dark:bg-amber-950/80 border border-amber-700/40 text-xs font-bold text-amber-950 dark:text-amber-200 transition active:scale-95 min-h-[40px]';
+        navIcon.textContent = 'lock';
+        navLabel.textContent = 'Défi 6e';
+        banner.classList.remove('hidden');
+      }
+
+      const iconSortie = document.getElementById('icon-new-sortie');
+      const iconPony = document.getElementById('icon-new-pony');
+      if (iconSortie) iconSortie.textContent = solved ? 'add' : 'lock';
+      if (iconPony) iconPony.textContent = solved ? 'add' : 'lock';
+    }
+
+    function openMathModal(pendingCallback = null) {
+      if (typeof pendingCallback === 'function') {
+        state.pendingActionAfterMath = pendingCallback;
+      }
+
+      const todayKey = toDateKey(new Date());
+      const exercise = getDailyMathExercise(todayKey);
+      const solved = isTodayMathSolved();
+      const streak = getMathStreakCount();
+
+      document.getElementById('math-date-subtitle').textContent = `${formatDateFR(todayKey)} • Programme de 6e`;
+      document.getElementById('math-topic-badge').textContent = exercise.topic;
+      document.getElementById('math-streak-badge').textContent = `🔥 ${streak} jour${streak > 1 ? 's' : ''} validé${streak > 1 ? 's' : ''}`;
+      document.getElementById('math-question-text').textContent = exercise.question;
+      document.getElementById('math-unit-label').textContent = exercise.unit ? `(en ${exercise.unit})` : '';
+      document.getElementById('math-hint-text').textContent = exercise.hint;
+      document.getElementById('math-hint-box').classList.add('hidden');
+
+      const input = document.getElementById('math-answer-input');
+      const feedback = document.getElementById('math-feedback');
+      const submitBtn = document.getElementById('btn-submit-math');
+
+      if (solved) {
+        input.value = String(exercise.answer).replace('.', ',');
+        input.disabled = true;
+        submitBtn.disabled = true;
+        submitBtn.classList.add('opacity-50', 'cursor-not-allowed');
+        feedback.className = 'rounded-2xl p-3 text-xs font-semibold bg-[#E7EFE8] dark:bg-[#1A261C] text-[#1E4620] dark:text-emerald-200 border border-emerald-700/30';
+        feedback.textContent = 'Bravo ! L’exercice d’aujourd’hui est validé, la saisie est débloquée.';
+        feedback.classList.remove('hidden');
+      } else {
+        input.value = '';
+        input.disabled = false;
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-50', 'cursor-not-allowed');
+        feedback.classList.add('hidden');
+      }
+
+      openModal('modal-math');
+      if (!solved) {
+        setTimeout(() => input.focus(), 90);
+      }
+    }
+
+    function requireMathSolved(actionCallback) {
+      if (isTodayMathSolved()) {
+        actionCallback();
+        return true;
+      }
+      showToast('Fais d’abord l’exercice de maths 6e du jour 🔒');
+      openMathModal(actionCallback);
+      return false;
+    }
+
+    // -------------------- DONNÉES INITIALES --------------------
+    function getDefaultData() {
+      const today = toDateKey(new Date());
+      const yesterday = toDateKey(new Date(Date.now() - 86400000));
+      const fourDaysAgo = toDateKey(new Date(Date.now() - 4 * 86400000));
+
+      return {
+        ponies: [
+          {
+            id: 'pony-1',
+            name: 'Noisette',
+            breed: 'Bai • Connemara',
+            birthYear: 2015,
+            heightCm: 144,
+            badge: '🐴',
+            temperament: 'Volontaire et généreuse • Tous niveaux',
+            careNotes: 'Ferrure antérieure toutes les 6 semaines. Ostéopathe vu à l’automne, souple à main gauche.',
+            photos: [],
+            ration: {
+              morning: '1,5 L granulés fibres sans avoine',
+              evening: '1,5 L granulés fibres + huile de lin (20 ml)',
+              hay: '6 kg/jour en filet à foin (prairie naturelle)',
+              supplements: 'CMV minéraux + pierre à sel à disposition',
+              pasture: 'Demi-journée au pré'
+            }
+          },
+          {
+            id: 'pony-2',
+            name: 'Éclair du Bocage',
+            breed: 'Gris pommelé • Poney Français de Selle',
+            birthYear: 2017,
+            heightCm: 147,
+            badge: '🦄',
+            temperament: 'Dynamique et joueur • Galop 4+',
+            careNotes: 'Pieds nus (parage toutes les 7 semaines). Rappels vaccins grippe & rhinopneumonie à jour.',
+            photos: [],
+            ration: {
+              morning: '2 L floconnés énergie modérée',
+              evening: '2 L floconnés + mash tiède le dimanche soir',
+              hay: '7 kg/jour de foin de Crau & prairie',
+              supplements: 'Électrolytes après effort + 2 carottes',
+              pasture: 'Pâture journée complète'
+            }
+          },
+          {
+            id: 'pony-3',
+            name: 'Biscotte',
+            breed: 'Alezan crins lavés • Shetland',
+            birthYear: 2013,
+            heightCm: 105,
+            badge: '🌾',
+            temperament: 'Malin et très doux • Idéal enfants & longues rênes',
+            careNotes: 'Sensible à l’herbe riche au printemps. Parage régulier, vermifuge saisonnier effectué.',
+            photos: [],
+            ration: {
+              morning: '1 poignée de bouchons de foin réhydratés',
+              evening: '1 poignée de bouchons de foin + CMV',
+              hay: '2,5 kg/jour rationnés en filet',
+              supplements: 'Pierre à sel pure + 1 pomme coupée',
+              pasture: 'Accès herbe limité (panier)'
+            }
+          }
+        ],
+        sorties: [
+          {
+            id: 'sortie-1',
+            ponyId: 'pony-1',
+            date: today,
+            type: 'Balade',
+            gait: 'Pas & Trot',
+            durationMin: 60,
+            distanceKm: 7.4,
+            weather: 'Nuageux',
+            notes: 'Jolie boucle autour des chemins creux de Mouzeil. Noisette très attentive et calme.'
+          },
+          {
+            id: 'sortie-2',
+            ponyId: 'pony-2',
+            date: yesterday,
+            type: 'Obstacle',
+            gait: "Enchaînement d'obstacles",
+            durationMin: 50,
+            distanceKm: 3.2,
+            weather: 'Frais / Sec',
+            notes: 'Séance de gymnastique sur cavalettis et petit vertical à 75 cm. Très franc à l’abord.'
+          },
+          {
+            id: 'sortie-3',
+            ponyId: 'pony-3',
+            date: fourDaysAgo,
+            type: 'Longe',
+            gait: 'Travail sur le plat',
+            durationMin: 30,
+            distanceKm: 1.8,
+            weather: 'Ensoleillé',
+            notes: 'Travail aux longues rênes et transitions pas-trot à la voix.'
+          }
+        ],
+        feedingStatus: {
+          [today]: {
+            'pony-1': true,
+            'pony-2': false,
+            'pony-3': false
+          }
+        },
+        mathCompletedDates: {}
+      };
+    }
+
+    // -------------------- GESTION DU THÈME --------------------
+    function applyTheme(isDark) {
+      state.darkMode = isDark;
+      document.documentElement.classList.toggle('dark', isDark);
+      const icon = document.getElementById('theme-toggle-icon');
+      const meta = document.getElementById('meta-theme-color');
+      if (icon) icon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      if (meta) meta.setAttribute('content', isDark ? '#14100C' : '#6B3E26');
+      try {
+        localStorage.setItem(THEME_STORAGE_KEY, isDark ? 'dark' : 'light');
+      } catch (e) {}
+    }
+
+    function initTheme() {
+      let isDark = false;
+      try {
+        const saved = localStorage.getItem(THEME_STORAGE_KEY);
+        if (saved === 'dark') isDark = true;
+      } catch (e) {}
+      applyTheme(isDark);
+    }
+
+    // -------------------- PERSISTANCE LOCALSTORAGE --------------------
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          state.ponies = Array.isArray(parsed.ponies)
+            ? parsed.ponies.map(p => ({ ...p, photos: Array.isArray(p.photos) ? p.photos : [] }))
+            : [];
+          state.sorties = Array.isArray(parsed.sorties) ? parsed.sorties : [];
+          state.feedingStatus = parsed.feedingStatus && typeof parsed.feedingStatus === 'object' ? parsed.feedingStatus : {};
+          state.mathCompletedDates = parsed.mathCompletedDates && typeof parsed.mathCompletedDates === 'object' ? parsed.mathCompletedDates : {};
+          return;
+        }
+      } catch (e) {
+        console.warn('Erreur lecture localStorage:', e);
+      }
+
+      const defaults = getDefaultData();
+      state.ponies = defaults.ponies;
+      state.sorties = defaults.sorties;
+      state.feedingStatus = defaults.feedingStatus;
+      state.mathCompletedDates = defaults.mathCompletedDates;
+      saveState();
+    }
+
+    function saveState() {
+      try {
+        const payload = {
+          ponies: state.ponies,
+          sorties: state.sorties,
+          feedingStatus: state.feedingStatus,
+          mathCompletedDates: state.mathCompletedDates,
+          updatedAt: new Date().toISOString()
+        };
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
+        return true;
+      } catch (e) {
+        console.warn('Impossible de sauvegarder dans localStorage:', e);
+        showToast('Mémoire pleine : supprimez quelques anciennes photos');
+        return false;
+      }
+    }
+
+    // -------------------- COMPRESSION & GESTION DES PHOTOS --------------------
+    function compressImageToJpeg(file, maxDimension = 900, quality = 0.76) {
+      return new Promise((resolve, reject) => {
+        if (!file || !file.type.startsWith('image/')) {
+          reject(new Error('Fichier image invalide'));
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const img = new Image();
+          img.onload = () => {
+            let width = img.width;
+            let height = img.height;
+
+            if (width > maxDimension || height > maxDimension) {
+              if (width > height) {
+                height = Math.round((height * maxDimension) / width);
+                width = maxDimension;
+              } else {
+                width = Math.round((width * maxDimension) / height);
+                height = maxDimension;
+              }
+            }
+
+            const canvas = document.createElement('canvas');
+            canvas.width = width;
+            canvas.height = height;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, width, height);
+
+            const dataUrl = canvas.toDataURL('image/jpeg', quality);
+            resolve(dataUrl);
+          };
+          img.onerror = () => reject(new Error('Lecture image impossible'));
+          img.src = event.target.result;
+        };
+        reader.onerror = () => reject(new Error('Erreur FileReader'));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function processSelectedImageFiles(fileList, defaultCaption = '') {
+      const files = Array.from(fileList || []).filter(f => f.type.startsWith('image/'));
+      if (files.length === 0) return [];
+
+      const today = toDateKey(new Date());
+      const results = [];
+      for (const file of files) {
+        try {
+          const compressedDataUrl = await compressImageToJpeg(file);
+          const cleanName = file.name ? file.name.replace(/\.[^/.]+$/, '').replace(/[_-]+/g, ' ') : '';
+          results.push({
+            id: 'photo-' + Date.now() + '-' + Math.random().toString(36).slice(2, 7),
+            dataUrl: compressedDataUrl,
+            date: today,
+            caption: defaultCaption || cleanName || 'Souvenir à Mouzeil'
+          });
+        } catch (err) {
+          console.warn('Image ignorée:', err);
+        }
+      }
+      return results;
+    }
+
+    // -------------------- UTILITAIRES --------------------
+    function toDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function formatDateFR(dateKey) {
+      if (!dateKey) return '';
+      const [y, m, d] = dateKey.split('-').map(Number);
+      const dt = new Date(y, m - 1, d);
+      const str = dt.toLocaleDateString('fr-FR', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric' });
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    function escapeHTML(str = '') {
+      return String(str).replace(/[&<>"']/g, m => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[m]));
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'translate-y-4');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }, 2800);
+    }
+
+    function getPonyById(id) {
+      return state.ponies.find(p => p.id === id) || null;
+    }
+
+    // -------------------- RENDU : ONGLET SORTIES --------------------
+    function getSortieBadgeStyle(type) {
+      const styles = {
+        'Balade': 'bg-[#E7EFE8] text-[#1E4620] border-emerald-700/25 dark:bg-emerald-950 dark:text-emerald-200 dark:border-emerald-700/40',
+        'Carrière': 'bg-amber-100 text-amber-950 border-amber-700/25 dark:bg-amber-950 dark:text-amber-200 dark:border-amber-700/40',
+        'Obstacle': 'bg-orange-100 text-orange-900 border-orange-700/25 dark:bg-orange-950 dark:text-orange-200 dark:border-orange-700/40',
+        'Dressage': 'bg-stone-200 text-stone-800 border-stone-400/40 dark:bg-stone-800 dark:text-stone-200 dark:border-stone-600',
+        'Longe': 'bg-yellow-100 text-yellow-900 border-yellow-700/25 dark:bg-yellow-950 dark:text-yellow-200 dark:border-yellow-700/40',
+        'Concours': 'bg-red-100 text-red-900 border-red-700/25 dark:bg-red-950 dark:text-red-200 dark:border-red-700/40'
+      };
+      return styles[type] || 'bg-[#F3ECE1] text-stone-800 border-[#E6DCCB]';
+    }
+
+    function renderSorties() {
+      const filterPonySel = document.getElementById('filter-sortie-pony');
+      const prevVal = filterPonySel.value;
+      filterPonySel.innerHTML = `<option value="">Tous les poneys</option>` +
+        state.ponies.map(p => `<option value="${p.id}">${escapeHTML(p.name)}</option>`).join('');
+      filterPonySel.value = prevVal;
+
+      const filtered = state.sorties
+        .filter(s => {
+          if (state.filterPonyId && s.ponyId !== state.filterPonyId) return false;
+          if (state.filterType && s.type !== state.filterType) return false;
+          return true;
+        })
+        .sort((a, b) => b.date.localeCompare(a.date));
+
+      const totalMinutes = filtered.reduce((acc, s) => acc + (Number(s.durationMin) || 0), 0);
+      const totalKm = filtered.reduce((acc, s) => acc + (Number(s.distanceKm) || 0), 0);
+      const hoursFormatted = totalMinutes >= 60
+        ? `${Math.floor(totalMinutes / 60)}h${totalMinutes % 60 > 0 ? String(totalMinutes % 60).padStart(2, '0') : ''}`
+        : `${totalMinutes} min`;
+
+      document.getElementById('stat-sorties-count').textContent = filtered.length;
+      document.getElementById('stat-sorties-hours').textContent = hoursFormatted;
+      document.getElementById('stat-sorties-km').textContent = `${totalKm.toFixed(1).replace('.0', '')} km`;
+
+      const container = document.getElementById('sorties-list');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-[#221B15] rounded-3xl p-8 text-center border border-dashed border-[#E6DCCB] dark:border-[#3B2F24] space-y-2">
+            <span class="material-symbols-rounded text-4xl text-amber-700/50 dark:text-amber-500/50">route</span>
+            <p class="text-sm font-bold text-stone-900 dark:text-stone-100">Aucune sortie enregistrée</p>
+            <p class="text-xs text-stone-600 dark:text-stone-400">Cliquez sur « Nouvelle sortie » pour noter votre séance du jour.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = filtered.map(sortie => {
+        const pony = getPonyById(sortie.ponyId);
+        const ponyName = pony ? pony.name : 'Poney supprimé';
+        const ponyBadge = pony ? pony.badge : '🐴';
+        const badgeCls = getSortieBadgeStyle(sortie.type);
+
+        return `
+          <article data-edit-sortie="${sortie.id}"
+            class="sortie-card cursor-pointer bg-white dark:bg-[#221B15] rounded-3xl p-4 border border-[#E6DCCB] dark:border-[#3B2F24] hover:border-[#854D0E] dark:hover:border-amber-600 transition space-y-3 active:scale-[0.99]">
+            <div class="flex items-start justify-between gap-2">
+              <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-10 h-10 rounded-2xl bg-[#F3ECE1] dark:bg-[#31261D] border border-[#E6DCCB] dark:border-[#3B2F24] flex items-center justify-center text-xl shrink-0">
+                  ${ponyBadge}
+                </div>
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <h3 class="text-sm sm:text-base font-bold text-stone-900 dark:text-stone-100 truncate">${escapeHTML(ponyName)}</h3>
+                    <span class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold border ${badgeCls}">${escapeHTML(sortie.type)}</span>
+                  </div>
+                  <p class="text-xs text-stone-600 dark:text-stone-400 mt-0.5 truncate">${formatDateFR(sortie.date)} • ${escapeHTML(sortie.weather || 'Nuageux')}</p>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1 shrink-0">
+                <button type="button" data-btn-edit-sortie="${sortie.id}" aria-label="Modifier la sortie"
+                  class="p-1.5 rounded-xl text-stone-400 hover:text-[#854D0E] dark:hover:text-amber-400 hover:bg-[#F3ECE1] dark:hover:bg-[#31261D] transition min-w-[36px] min-h-[36px] flex items-center justify-center">
+                  <span class="material-symbols-rounded text-[18px]">edit</span>
+                </button>
+                <button type="button" data-btn-del-sortie="${sortie.id}" aria-label="Supprimer la sortie"
+                  class="p-1.5 rounded-xl text-stone-400 hover:text-red-700 hover:bg-red-100 dark:hover:bg-red-950 transition min-w-[36px] min-h-[36px] flex items-center justify-center">
+                  <span class="material-symbols-rounded text-[18px]">delete</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs font-medium text-stone-800 dark:text-stone-200">
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24]">
+                <span class="material-symbols-rounded text-[15px] text-[#854D0E] dark:text-amber-400">schedule</span>
+                ${sortie.durationMin} min
+              </span>
+              ${Number(sortie.distanceKm) > 0 ? `
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24]">
+                <span class="material-symbols-rounded text-[15px] text-[#234229] dark:text-emerald-400">distance</span>
+                ${Number(sortie.distanceKm).toFixed(1).replace('.0', '')} km
+              </span>` : ''}
+              ${sortie.gait ? `
+              <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24]">
+                <span class="material-symbols-rounded text-[15px] text-amber-700 dark:text-amber-400">speed</span>
+                ${escapeHTML(sortie.gait)}
+              </span>` : ''}
+            </div>
+
+            ${sortie.notes ? `
+              <p class="text-xs sm:text-sm text-stone-800 dark:text-stone-200 leading-relaxed bg-[#FAF7F2] dark:bg-[#14100C] rounded-2xl p-3 border border-[#E6DCCB] dark:border-[#3B2F24]">
+                ${escapeHTML(sortie.notes)}
+              </p>` : ''}
+          </article>`;
+      }).join('');
+
+      container.querySelectorAll('.sortie-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('[data-btn-edit-sortie], [data-btn-del-sortie]')) return;
+          const id = card.dataset.editSortie;
+          requireMathSolved(() => openSortieModal(id));
+        });
+      });
+      container.querySelectorAll('[data-btn-edit-sortie]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.btnEditSortie;
+          requireMathSolved(() => openSortieModal(id));
+        });
+      });
+      container.querySelectorAll('[data-btn-del-sortie]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const id = btn.dataset.btnDelSortie;
+          requireMathSolved(() => askDeleteConfirmation('sortie', id));
+        });
+      });
+    }
+
+    // -------------------- RENDU : ONGLET MES PONEYS --------------------
+    function renderPonies() {
+      const container = document.getElementById('poneys-list');
+      const currentYear = new Date().getFullYear();
+
+      if (state.ponies.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white dark:bg-[#221B15] rounded-3xl p-8 text-center border border-dashed border-[#E6DCCB] dark:border-[#3B2F24] space-y-2">
+            <span class="material-symbols-rounded text-4xl text-amber-700/50 dark:text-amber-500/50">pets</span>
+            <p class="text-sm font-bold text-stone-900 dark:text-stone-100">Aucun poney enregistré</p>
+            <p class="text-xs text-stone-600 dark:text-stone-400">Ajoutez votre premier compagnon pour suivre ses sorties et ses rations.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = state.ponies.map(pony => {
+        const age = pony.birthYear ? `${currentYear - pony.birthYear} ans (${pony.birthYear})` : '';
+        const outingsCount = state.sorties.filter(s => s.ponyId === pony.id).length;
+        const photos = Array.isArray(pony.photos) ? pony.photos : [];
+        const coverPhoto = photos.length > 0 ? photos[0] : null;
+
+        return `
+          <article data-edit-pony="${pony.id}"
+            class="pony-card cursor-pointer bg-white dark:bg-[#221B15] rounded-3xl overflow-hidden border border-[#E6DCCB] dark:border-[#3B2F24] hover:border-[#854D0E] dark:hover:border-amber-600 transition flex flex-col justify-between active:scale-[0.99]">
+            ${coverPhoto ? `
+              <div class="relative h-40 w-full bg-[#F3ECE1] dark:bg-[#31261D] overflow-hidden">
+                <img src="${coverPhoto.dataUrl}" alt="${escapeHTML(pony.name)}" class="w-full h-full object-cover" />
+                <div class="absolute inset-0 bg-gradient-to-t from-stone-950/70 via-transparent to-transparent"></div>
+                <span class="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-xl bg-black/55 text-amber-50 text-[11px] font-semibold flex items-center gap-1">
+                  <span class="material-symbols-rounded text-[14px] text-amber-300">photo_library</span>
+                  ${photos.length} photo${photos.length > 1 ? 's' : ''}
+                </span>
+              </div>` : ''}
+
+            <div class="p-4 space-y-3 flex-1 flex flex-col justify-between">
+              <div class="space-y-3">
+                <div class="flex items-start justify-between gap-2">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <div class="w-11 h-11 rounded-2xl bg-[#F3ECE1] dark:bg-[#31261D] border border-[#E6DCCB] dark:border-[#3B2F24] flex items-center justify-center text-2xl shrink-0">
+                      ${pony.badge || '🐴'}
+                    </div>
+                    <div class="min-w-0">
+                      <h3 class="text-base font-bold text-stone-900 dark:text-stone-100 truncate">${escapeHTML(pony.name)}</h3>
+                      <p class="text-xs font-medium text-stone-600 dark:text-stone-400 truncate">${escapeHTML(pony.breed)}</p>
+                    </div>
+                  </div>
+
+                  <div class="flex items-center gap-1.5 shrink-0">
+                    <button type="button" data-quick-photo-pony="${pony.id}" title="Ajouter une photo à ${escapeHTML(pony.name)}" aria-label="Ajouter une photo"
+                      class="p-2 rounded-xl bg-[#E7EFE8] dark:bg-[#1A261C] hover:bg-[#234229] hover:text-amber-50 text-[#1E4620] dark:text-emerald-300 border border-emerald-800/20 dark:border-emerald-700/30 transition active:scale-90 min-w-[38px] min-h-[38px] flex items-center justify-center">
+                      <span class="material-symbols-rounded text-[19px]">photo_camera</span>
+                    </button>
+                    <span class="p-2 rounded-xl bg-[#FAF7F2] dark:bg-[#14100C] text-[#854D0E] dark:text-amber-400 border border-[#E6DCCB] dark:border-[#3B2F24] min-w-[38px] min-h-[38px] flex items-center justify-center">
+                      <span class="material-symbols-rounded text-[19px]">edit</span>
+                    </span>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap gap-1.5 text-[11px] font-semibold">
+                  ${age ? `<span class="px-2.5 py-1 rounded-xl bg-[#FAF7F2] dark:bg-[#14100C] text-stone-700 dark:text-stone-300 border border-[#E6DCCB] dark:border-[#3B2F24]">${age}</span>` : ''}
+                  ${pony.heightCm ? `<span class="px-2.5 py-1 rounded-xl bg-[#FAF7F2] dark:bg-[#14100C] text-stone-700 dark:text-stone-300 border border-[#E6DCCB] dark:border-[#3B2F24]">${pony.heightCm} cm</span>` : ''}
+                  <span class="px-2.5 py-1 rounded-xl bg-[#E7EFE8] dark:bg-[#1A261C] text-[#1E4620] dark:text-emerald-300">${outingsCount} sortie${outingsCount > 1 ? 's' : ''}</span>
+                  ${!coverPhoto ? `<span class="px-2.5 py-1 rounded-xl bg-[#FAF7F2] dark:bg-[#14100C] text-stone-500 dark:text-stone-400 border border-[#E6DCCB] dark:border-[#3B2F24]">0 photo</span>` : ''}
+                </div>
+
+                ${pony.temperament ? `
+                  <p class="text-xs font-medium text-stone-800 dark:text-stone-200 flex items-center gap-1.5">
+                    <span class="material-symbols-rounded text-[16px] text-[#854D0E] dark:text-amber-400 shrink-0">verified</span>
+                    <span>${escapeHTML(pony.temperament)}</span>
+                  </p>` : ''}
+
+                ${pony.careNotes ? `
+                  <div class="rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] p-3 border border-[#E6DCCB] dark:border-[#3B2F24] text-xs text-stone-700 dark:text-stone-300 leading-relaxed">
+                    <span class="font-semibold text-stone-900 dark:text-stone-100 block mb-0.5">Soins &amp; Suivi :</span>
+                    ${escapeHTML(pony.careNotes)}
+                  </div>` : ''}
+              </div>
+            </div>
+          </article>`;
+      }).join('');
+
+      container.querySelectorAll('[data-quick-photo-pony]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const ponyId = btn.dataset.quickPhotoPony;
+          requireMathSolved(() => {
+            state.quickUploadPonyId = ponyId;
+            const fileInput = document.getElementById('quick-pony-photo-input');
+            fileInput.value = '';
+            fileInput.click();
+          });
+        });
+      });
+
+      container.querySelectorAll('.pony-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+          if (e.target.closest('[data-quick-photo-pony]')) return;
+          const ponyId = card.dataset.editPony;
+          requireMathSolved(() => openPonyModal(ponyId));
+        });
+      });
+    }
+
+    // -------------------- RENDU : ONGLET GALERIE DES PONEYS --------------------
+    function getAllGalleryPhotos() {
+      const items = [];
+      state.ponies.forEach(pony => {
+        const photos = Array.isArray(pony.photos) ? pony.photos : [];
+        photos.forEach(photo => {
+          items.push({
+            ...photo,
+            ponyId: pony.id,
+            ponyName: pony.name,
+            ponyBreed: pony.breed,
+            ponyBadge: pony.badge || '🐴'
+          });
+        });
+      });
+      return items.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    }
+
+    function renderGallery() {
+      const filterSel = document.getElementById('filter-gallery-pony');
+      const prevVal = state.filterGalleryPonyId;
+      filterSel.innerHTML = `<option value="">Tous les poneys</option>` +
+        state.ponies.map(p => `<option value="${p.id}">${escapeHTML(p.name)} (${(p.photos || []).length})</option>`).join('');
+      filterSel.value = prevVal;
+
+      const allItems = getAllGalleryPhotos();
+      const filtered = state.filterGalleryPonyId
+        ? allItems.filter(item => item.ponyId === state.filterGalleryPonyId)
+        : allItems;
+
+      state.lightboxItems = filtered;
+
+      const countEl = document.getElementById('gallery-total-count');
+      countEl.textContent = `${filtered.length} photo${filtered.length > 1 ? 's' : ''}`;
+
+      const grid = document.getElementById('gallery-grid');
+      if (filtered.length === 0) {
+        grid.innerHTML = `
+          <div class="col-span-full bg-white dark:bg-[#221B15] rounded-3xl p-8 text-center border border-dashed border-[#E6DCCB] dark:border-[#3B2F24] space-y-3">
+            <div class="w-14 h-14 rounded-2xl bg-[#F3ECE1] dark:bg-[#31261D] text-[#854D0E] dark:text-amber-400 flex items-center justify-center mx-auto">
+              <span class="material-symbols-rounded text-3xl">add_a_photo</span>
+            </div>
+            <div>
+              <p class="text-sm font-bold text-stone-900 dark:text-stone-100">Aucune photo dans la galerie</p>
+              <p class="text-xs text-stone-600 dark:text-stone-400 max-w-xs mx-auto mt-1">
+                Appuyez sur l'icône appareil photo <span class="font-semibold text-[#1E4620] dark:text-emerald-400">📷</span> d'un poney dans « Mes Poneys ».
+              </p>
+            </div>
+            <button type="button" id="btn-go-poneys-from-gallery"
+              class="inline-flex items-center gap-1.5 px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#854D0E] to-[#6B3E26] text-amber-50 text-xs font-semibold shadow-sm transition active:scale-95 min-h-[42px]">
+              <span class="material-symbols-rounded text-[18px]">pets</span>
+              <span>Aller à Mes Poneys</span>
+            </button>
+          </div>`;
+
+        const goBtn = document.getElementById('btn-go-poneys-from-gallery');
+        if (goBtn) goBtn.addEventListener('click', () => switchTab('poneys'));
+        return;
+      }
+
+      grid.innerHTML = filtered.map((item, index) => `
+        <figure data-lightbox-index="${index}"
+          class="gallery-photo-card group cursor-pointer relative aspect-square rounded-3xl overflow-hidden bg-[#F3ECE1] dark:bg-[#221B15] border border-[#E6DCCB] dark:border-[#3B2F24] transition active:scale-[0.98]">
+          <img src="${item.dataUrl}" alt="${escapeHTML(item.ponyName)}" loading="lazy"
+            class="w-full h-full object-cover" />
+          <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-950/15 to-transparent flex flex-col justify-end p-2.5 sm:p-3 text-amber-50">
+            <div class="flex items-center gap-1.5">
+              <span class="text-sm">${item.ponyBadge}</span>
+              <span class="text-xs sm:text-sm font-bold truncate">${escapeHTML(item.ponyName)}</span>
+            </div>
+            <p class="text-[10px] text-amber-200/90 truncate">${escapeHTML(item.ponyBreed)}</p>
+            <p class="text-[10px] text-stone-300/85 truncate mt-0.5">${formatDateFR(item.date)}</p>
+          </div>
+        </figure>`).join('');
+
+      grid.querySelectorAll('.gallery-photo-card').forEach(card => {
+        card.addEventListener('click', () => {
+          const idx = Number(card.dataset.lightboxIndex);
+          openLightbox(idx);
+        });
+      });
+    }
+
+    function openLightbox(index) {
+      if (!state.lightboxItems || state.lightboxItems.length === 0) return;
+      state.lightboxIndex = (index + state.lightboxItems.length) % state.lightboxItems.length;
+      updateLightboxView();
+      openModal('modal-lightbox');
+    }
+
+    function updateLightboxView() {
+      const item = state.lightboxItems[state.lightboxIndex];
+      if (!item) return;
+
+      document.getElementById('lightbox-img').src = item.dataUrl;
+      document.getElementById('lightbox-pony-badge').textContent = item.ponyBadge || '🐴';
+      document.getElementById('lightbox-pony-name').textContent = item.ponyName;
+      document.getElementById('lightbox-pony-sub').textContent = `${item.ponyBreed} • ${formatDateFR(item.date)}`;
+      document.getElementById('lightbox-caption').textContent = item.caption || '';
+      document.getElementById('lightbox-counter').textContent = `${state.lightboxIndex + 1} / ${state.lightboxItems.length}`;
+    }
+
+    // -------------------- RENDU : ONGLET ALIMENTATION --------------------
+    function renderAlimentation() {
+      const todayKey = toDateKey(new Date());
+      document.getElementById('feeding-today-label').textContent = formatDateFR(todayKey);
+
+      if (!state.feedingStatus[todayKey]) {
+        state.feedingStatus[todayKey] = {};
+      }
+      const todayMap = state.feedingStatus[todayKey];
+
+      const totalPonies = state.ponies.length;
+      const fedCount = state.ponies.filter(p => Boolean(todayMap[p.id])).length;
+      const pct = totalPonies > 0 ? Math.round((fedCount / totalPonies) * 100) : 0;
+
+      document.getElementById('feeding-progress-text').textContent = `${fedCount} / ${totalPonies} poney${fedCount > 1 ? 's' : ''} nourri${fedCount > 1 ? 's' : ''}`;
+      document.getElementById('feeding-progress-bar').style.width = `${pct}%`;
+
+      const container = document.getElementById('alimentation-list');
+      if (totalPonies === 0) {
+        container.innerHTML = `
+          <div class="bg-white dark:bg-[#221B15] rounded-3xl p-8 text-center border border-dashed border-[#E6DCCB] dark:border-[#3B2F24] space-y-2">
+            <span class="material-symbols-rounded text-4xl text-emerald-700/50 dark:text-emerald-500/50">grass</span>
+            <p class="text-sm font-bold text-stone-900 dark:text-stone-100">Aucun poney à nourrir</p>
+            <p class="text-xs text-stone-600 dark:text-stone-400">Ajoutez vos poneys dans « Mes Poneys » pour gérer leurs rations.</p>
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = state.ponies.map(pony => {
+        const isFed = Boolean(todayMap[pony.id]);
+        const r = pony.ration || {
+          morning: 'Non renseigné',
+          evening: 'Non renseigné',
+          hay: 'Foin à volonté',
+          supplements: 'Pierre à sel',
+          pasture: 'Demi-journée au pré'
+        };
+
+        return `
+          <article class="bg-white dark:bg-[#221B15] rounded-3xl p-4 sm:p-5 border transition space-y-3.5 ${isFed ? 'border-emerald-700/40 dark:border-emerald-600/50 bg-[#E7EFE8]/45 dark:bg-[#1A261C]/45' : 'border-[#E6DCCB] dark:border-[#3B2F24]'}">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-2xl bg-[#F3ECE1] dark:bg-[#31261D] border border-[#E6DCCB] dark:border-[#3B2F24] flex items-center justify-center text-2xl shrink-0">
+                  ${pony.badge || '🐴'}
+                </div>
+                <div class="min-w-0">
+                  <h3 class="text-base font-bold text-stone-900 dark:text-stone-100 truncate">${escapeHTML(pony.name)}</h3>
+                  <p class="text-xs text-[#234229] dark:text-emerald-400 font-semibold truncate">${escapeHTML(r.pasture || 'Pâture')}</p>
+                </div>
+              </div>
+
+              <button type="button" data-edit-ration="${pony.id}"
+                class="flex items-center gap-1 px-3 py-1.5 rounded-xl bg-[#FAF7F2] dark:bg-[#14100C] hover:bg-[#F3ECE1] border border-[#E6DCCB] dark:border-[#3B2F24] text-xs font-semibold text-stone-700 dark:text-stone-200 transition active:scale-95 shrink-0 min-h-[36px]">
+                <span class="material-symbols-rounded text-[16px]">edit</span>
+                <span>Modifier</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
+              <div class="rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] p-3 border border-[#E6DCCB] dark:border-[#3B2F24]">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-800 dark:text-amber-400 flex items-center gap-1">
+                  <span class="material-symbols-rounded text-[15px]">wb_twilight</span> Matin
+                </span>
+                <p class="text-stone-900 dark:text-stone-100 font-medium mt-1">${escapeHTML(r.morning || '—')}</p>
+              </div>
+
+              <div class="rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] p-3 border border-[#E6DCCB] dark:border-[#3B2F24]">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#6B3E26] dark:text-orange-300 flex items-center gap-1">
+                  <span class="material-symbols-rounded text-[15px]">nights_stay</span> Soir
+                </span>
+                <p class="text-stone-900 dark:text-stone-100 font-medium mt-1">${escapeHTML(r.evening || '—')}</p>
+              </div>
+
+              <div class="rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] p-3 border border-[#E6DCCB] dark:border-[#3B2F24]">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-[#234229] dark:text-emerald-400 flex items-center gap-1">
+                  <span class="material-symbols-rounded text-[15px]">grass</span> Foin
+                </span>
+                <p class="text-stone-900 dark:text-stone-100 font-medium mt-1">${escapeHTML(r.hay || '—')}</p>
+              </div>
+
+              <div class="rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] p-3 border border-[#E6DCCB] dark:border-[#3B2F24]">
+                <span class="text-[11px] font-bold uppercase tracking-wider text-stone-700 dark:text-stone-300 flex items-center gap-1">
+                  <span class="material-symbols-rounded text-[15px]">nutrition</span> Compléments &amp; Sel
+                </span>
+                <p class="text-stone-900 dark:text-stone-100 font-medium mt-1">${escapeHTML(r.supplements || '—')}</p>
+              </div>
+            </div>
+
+            <button type="button" data-toggle-fed="${pony.id}"
+              class="w-full py-3 px-4 rounded-2xl border text-xs sm:text-sm font-semibold flex items-center justify-center gap-2 transition active:scale-[0.98] min-h-[44px] ${
+                isFed
+                  ? 'bg-gradient-to-r from-[#2E6F32] to-[#1E4620] text-amber-50 border-emerald-800 shadow-sm'
+                  : 'bg-white dark:bg-[#14100C] hover:bg-[#F3ECE1]/70 text-stone-800 dark:text-stone-200 border-[#E6DCCB] dark:border-[#3B2F24]'
+              }">
+              <span class="material-symbols-rounded text-[20px]">${isFed ? 'check_circle' : 'radio_button_unchecked'}</span>
+              <span>${isFed ? "Repas donnés aujourd'hui ✓" : "Marquer les repas donnés aujourd'hui"}</span>
+            </button>
+          </article>`;
+      }).join('');
+
+      container.querySelectorAll('[data-edit-ration]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ponyId = btn.dataset.editRation;
+          requireMathSolved(() => openRationModal(ponyId));
+        });
+      });
+
+      container.querySelectorAll('[data-toggle-fed]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const ponyId = btn.dataset.toggleFed;
+          requireMathSolved(() => {
+            const key = toDateKey(new Date());
+            if (!state.feedingStatus[key]) state.feedingStatus[key] = {};
+            state.feedingStatus[key][ponyId] = !state.feedingStatus[key][ponyId];
+            saveState();
+            renderAlimentation();
+            if (state.feedingStatus[key][ponyId]) {
+              const p = getPonyById(ponyId);
+              showToast(`Ration validée pour ${p ? p.name : 'le poney'} 🌾`);
+            }
+          });
+        });
+      });
+    }
+
+    // -------------------- GESTION DES ONGLETS --------------------
+    function switchTab(tabName) {
+      state.activeTab = tabName;
+
+      const views = {
+        sorties: document.getElementById('view-sorties'),
+        poneys: document.getElementById('view-poneys'),
+        galerie: document.getElementById('view-galerie'),
+        alimentation: document.getElementById('view-alimentation')
+      };
+
+      Object.entries(views).forEach(([key, el]) => {
+        el.classList.toggle('hidden', key !== tabName);
+      });
+
+      document.querySelectorAll('.tab-btn-desktop').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = `tab-btn-desktop flex items-center gap-2 px-4 py-2.5 rounded-2xl text-sm font-semibold transition ${
+          isActive
+            ? 'bg-gradient-to-r from-[#854D0E] to-[#6B3E26] text-amber-50 shadow-md'
+            : 'bg-white dark:bg-[#221B15] text-stone-700 dark:text-stone-200 hover:bg-[#F3ECE1] dark:hover:bg-[#31261D] border border-[#E6DCCB] dark:border-[#3B2F24]'
+        }`;
+      });
+
+      document.querySelectorAll('.tab-btn-mobile').forEach(btn => {
+        const isActive = btn.dataset.tab === tabName;
+        btn.className = `tab-btn-mobile flex flex-col items-center justify-center py-1.5 rounded-2xl transition active:scale-95 min-h-[48px] ${
+          isActive
+            ? 'bg-[#F3ECE1] dark:bg-[#31261D] text-[#854D0E] dark:text-amber-300'
+            : 'text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-100'
+        }`;
+      });
+
+      if (tabName === 'sorties') renderSorties();
+      if (tabName === 'poneys') renderPonies();
+      if (tabName === 'galerie') renderGallery();
+      if (tabName === 'alimentation') renderAlimentation();
+    }
+
+    // -------------------- MODALES & FORMULAIRES --------------------
+    function openModal(id) {
+      document.getElementById(id).classList.remove('hidden');
+    }
+
+    function closeModal(id) {
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function openSortieModal(editId = null) {
+      if (!requireMathSolved(() => openSortieModal(editId))) return;
+
+      if (state.ponies.length === 0) {
+        showToast("Ajoutez d'abord un poney dans « Mes Poneys »");
+        switchTab('poneys');
+        return;
+      }
+
+      const ponySelect = document.getElementById('sortie-pony');
+      ponySelect.innerHTML = state.ponies.map(p => `<option value="${p.id}">${escapeHTML(p.name)}</option>`).join('');
+
+      const titleEl = document.getElementById('modal-sortie-title');
+      if (editId) {
+        const s = state.sorties.find(item => item.id === editId);
+        if (!s) return;
+        titleEl.textContent = 'Modifier la sortie';
+        document.getElementById('sortie-id').value = s.id;
+        ponySelect.value = s.ponyId;
+        document.getElementById('sortie-date').value = s.date;
+        document.getElementById('sortie-type').value = s.type;
+        document.getElementById('sortie-gait').value = s.gait || 'Pas & Trot';
+        document.getElementById('sortie-duration').value = s.durationMin;
+        document.getElementById('sortie-distance').value = s.distanceKm;
+        document.getElementById('sortie-weather').value = s.weather || 'Nuageux';
+        document.getElementById('sortie-notes').value = s.notes || '';
+      } else {
+        titleEl.textContent = 'Nouvelle sortie';
+        document.getElementById('sortie-id').value = '';
+        ponySelect.value = state.filterPonyId || state.ponies[0].id;
+        document.getElementById('sortie-date').value = toDateKey(new Date());
+        document.getElementById('sortie-type').value = 'Balade';
+        document.getElementById('sortie-gait').value = 'Pas & Trot';
+        document.getElementById('sortie-duration').value = 45;
+        document.getElementById('sortie-distance').value = 5.0;
+        document.getElementById('sortie-weather').value = 'Nuageux';
+        document.getElementById('sortie-notes').value = '';
+      }
+
+      openModal('modal-sortie');
+    }
+
+    function renderModalPonyPhotosPreview() {
+      const container = document.getElementById('modal-pony-photos-preview');
+      if (!state.modalDraftPhotos || state.modalDraftPhotos.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full text-center py-3 text-[11px] text-stone-500 dark:text-stone-400">
+            Aucune photo affectée à ce poney pour le moment.
+          </div>`;
+        return;
+      }
+
+      container.innerHTML = state.modalDraftPhotos.map(photo => `
+        <div class="relative aspect-square rounded-2xl overflow-hidden border border-[#E6DCCB] dark:border-[#3B2F24] group">
+          <img src="${photo.dataUrl}" alt="Aperçu" class="w-full h-full object-cover" />
+          <button type="button" data-remove-draft-photo="${photo.id}" aria-label="Retirer cette photo"
+            class="absolute top-1.5 right-1.5 w-7 h-7 rounded-full bg-red-700/90 hover:bg-red-800 text-white flex items-center justify-center shadow-md transition active:scale-90">
+            <span class="material-symbols-rounded text-[16px]">close</span>
+          </button>
+        </div>`).join('');
+
+      container.querySelectorAll('[data-remove-draft-photo]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const id = btn.dataset.removeDraftPhoto;
+          state.modalDraftPhotos = state.modalDraftPhotos.filter(p => p.id !== id);
+          renderModalPonyPhotosPreview();
+        });
+      });
+    }
+
+    function openPonyModal(editId = null) {
+      if (!requireMathSolved(() => openPonyModal(editId))) return;
+
+      const titleEl = document.getElementById('modal-pony-title');
+      const delBtn = document.getElementById('btn-delete-pony-inside');
+
+      if (editId) {
+        const p = getPonyById(editId);
+        if (!p) return;
+        titleEl.textContent = `Modifier ${p.name}`;
+        document.getElementById('pony-id').value = p.id;
+        document.getElementById('pony-name').value = p.name;
+        document.getElementById('pony-breed').value = p.breed;
+        document.getElementById('pony-birth').value = p.birthYear || '';
+        document.getElementById('pony-height').value = p.heightCm || '';
+        document.getElementById('pony-badge').value = p.badge || '🐴';
+        document.getElementById('pony-temperament').value = p.temperament || '';
+        document.getElementById('pony-care').value = p.careNotes || '';
+        state.modalDraftPhotos = Array.isArray(p.photos) ? [...p.photos] : [];
+        delBtn.classList.remove('hidden');
+      } else {
+        titleEl.textContent = 'Ajouter un poney';
+        document.getElementById('pony-id').value = '';
+        document.getElementById('pony-name').value = '';
+        document.getElementById('pony-breed').value = '';
+        document.getElementById('pony-birth').value = 2018;
+        document.getElementById('pony-height').value = 140;
+        document.getElementById('pony-badge').value = '🐴';
+        document.getElementById('pony-temperament').value = '';
+        document.getElementById('pony-care').value = '';
+        state.modalDraftPhotos = [];
+        delBtn.classList.add('hidden');
+      }
+
+      renderModalPonyPhotosPreview();
+      openModal('modal-pony');
+    }
+
+    function openRationModal(ponyId) {
+      if (!requireMathSolved(() => openRationModal(ponyId))) return;
+
+      const p = getPonyById(ponyId);
+      if (!p) return;
+      const r = p.ration || {};
+
+      document.getElementById('modal-ration-title').textContent = `Ration de ${p.name}`;
+      document.getElementById('ration-pony-id').value = p.id;
+      document.getElementById('ration-morning').value = r.morning || '';
+      document.getElementById('ration-evening').value = r.evening || '';
+      document.getElementById('ration-hay').value = r.hay || '';
+      document.getElementById('ration-supplements').value = r.supplements || '';
+      document.getElementById('ration-pasture').value = r.pasture || 'Demi-journée au pré';
+
+      openModal('modal-ration');
+    }
+
+    function askDeleteConfirmation(type, id) {
+      if (!requireMathSolved(() => askDeleteConfirmation(type, id))) return;
+
+      state.pendingDelete = { type, id };
+      if (type === 'pony') {
+        const p = getPonyById(id);
+        document.getElementById('confirm-delete-title').textContent = `Supprimer ${p ? p.name : 'ce poney'} ?`;
+        document.getElementById('confirm-delete-desc').textContent = 'Sa fiche, ses photos et sa ration seront retirées.';
+      } else {
+        document.getElementById('confirm-delete-title').textContent = 'Supprimer cette sortie ?';
+        document.getElementById('confirm-delete-desc').textContent = 'Cette séance sera retirée de votre journal.';
+      }
+      openModal('modal-confirm-delete');
+    }
+
+    // -------------------- EXPORT / IMPORT JSON --------------------
+    function exportCarnetJSON() {
+      const payload = {
+        app: 'CarnetEquestreMouzeil44',
+        exportedAt: new Date().toISOString(),
+        ponies: state.ponies,
+        sorties: state.sorties,
+        feedingStatus: state.feedingStatus,
+        mathCompletedDates: state.mathCompletedDates
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `carnet-equestre-mouzeil-${toDateKey(new Date())}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Sauvegarde exportée 🐴');
+    }
+
+    function importCarnetJSON(file) {
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const data = JSON.parse(e.target.result);
+          if (!Array.isArray(data.ponies) || !Array.isArray(data.sorties)) {
+            throw new Error('Format invalide');
+          }
+          state.ponies = data.ponies.map(p => ({ ...p, photos: Array.isArray(p.photos) ? p.photos : [] }));
+          state.sorties = data.sorties;
+          state.feedingStatus = data.feedingStatus || {};
+          state.mathCompletedDates = data.mathCompletedDates || {};
+          saveState();
+          updateMathGuardUI();
+          switchTab(state.activeTab);
+          closeModal('modal-backup');
+          showToast('Carnet restauré avec succès 🐴');
+        } catch (err) {
+          showToast('Fichier de sauvegarde invalide');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    // -------------------- ÉVÉNEMENTS --------------------
+    function bindEvents() {
+      document.getElementById('btn-toggle-theme').addEventListener('click', () => {
+        applyTheme(!state.darkMode);
+      });
+
+      document.getElementById('btn-open-math').addEventListener('click', () => openMathModal());
+      document.getElementById('btn-banner-solve-math').addEventListener('click', () => openMathModal());
+      document.getElementById('btn-math-hint').addEventListener('click', () => {
+        document.getElementById('math-hint-box').classList.toggle('hidden');
+      });
+
+      document.getElementById('form-math-daily').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const todayKey = toDateKey(new Date());
+        const exercise = getDailyMathExercise(todayKey);
+        const userVal = parseFrenchNumber(document.getElementById('math-answer-input').value);
+        const feedback = document.getElementById('math-feedback');
+        const card = document.getElementById('modal-math-card');
+
+        if (Number.isNaN(userVal)) {
+          feedback.className = 'rounded-2xl p-3 text-xs font-semibold bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-200 border border-red-700/30';
+          feedback.textContent = 'Entre un nombre valide (virgule ou point pour les décimaux).';
+          feedback.classList.remove('hidden');
+          card.classList.remove('shake-anim');
+          void card.offsetWidth;
+          card.classList.add('shake-anim');
+          return;
+        }
+
+        if (Math.abs(userVal - exercise.answer) < 0.001) {
+          state.mathCompletedDates[todayKey] = true;
+          saveState();
+          updateMathGuardUI();
+          closeModal('modal-math');
+          showToast('Bravo ! Défi 6e réussi, saisie débloquée 🎉');
+
+          if (typeof state.pendingActionAfterMath === 'function') {
+            const nextAction = state.pendingActionAfterMath;
+            state.pendingActionAfterMath = null;
+            nextAction();
+          }
+        } else {
+          feedback.className = 'rounded-2xl p-3 text-xs font-semibold bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-200 border border-red-700/30';
+          feedback.textContent = 'Ce n’est pas tout à fait ça. Vérifie ton calcul ou clique sur « Indice » !';
+          feedback.classList.remove('hidden');
+          card.classList.remove('shake-anim');
+          void card.offsetWidth;
+          card.classList.add('shake-anim');
+        }
+      });
+
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.dataset.closeModal === 'modal-math') {
+            state.pendingActionAfterMath = null;
+          }
+          closeModal(btn.dataset.closeModal);
+        });
+      });
+
+      ['modal-math', 'modal-sortie', 'modal-pony', 'modal-ration', 'modal-backup', 'modal-confirm-delete', 'modal-lightbox'].forEach(modalId => {
+        document.getElementById(modalId).addEventListener('click', (e) => {
+          if (e.target.id === modalId) {
+            if (modalId === 'modal-math') state.pendingActionAfterMath = null;
+            closeModal(modalId);
+          }
+        });
+      });
+
+      document.getElementById('quick-pony-photo-input').addEventListener('change', async (e) => {
+        if (!isTodayMathSolved()) return;
+        const ponyId = state.quickUploadPonyId;
+        if (!ponyId || !e.target.files || e.target.files.length === 0) return;
+        const pony = getPonyById(ponyId);
+        if (!pony) return;
+
+        showToast('Compression de la photo...');
+        const addedPhotos = await processSelectedImageFiles(e.target.files, `Photo de ${pony.name}`);
+        if (addedPhotos.length > 0) {
+          pony.photos = [...addedPhotos, ...(pony.photos || [])];
+          if (saveState()) {
+            renderPonies();
+            showToast(`${addedPhotos.length} photo(s) ajoutée(s) à ${pony.name} 📸`);
+          }
+        }
+        state.quickUploadPonyId = null;
+        e.target.value = '';
+      });
+
+      document.getElementById('modal-pony-photo-input').addEventListener('change', async (e) => {
+        if (!isTodayMathSolved()) return;
+        if (!e.target.files || e.target.files.length === 0) return;
+        const ponyName = document.getElementById('pony-name').value.trim();
+        const addedPhotos = await processSelectedImageFiles(e.target.files, ponyName ? `Photo de ${ponyName}` : '');
+        if (addedPhotos.length > 0) {
+          state.modalDraftPhotos = [...addedPhotos, ...state.modalDraftPhotos];
+          renderModalPonyPhotosPreview();
+          showToast(`${addedPhotos.length} photo(s) prête(s) à enregistrer`);
+        }
+        e.target.value = '';
+      });
+
+      document.getElementById('filter-gallery-pony').addEventListener('change', (e) => {
+        state.filterGalleryPonyId = e.target.value;
+        renderGallery();
+      });
+
+      document.getElementById('btn-lightbox-prev').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightbox(state.lightboxIndex - 1);
+      });
+
+      document.getElementById('btn-lightbox-next').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openLightbox(state.lightboxIndex + 1);
+      });
+
+      document.getElementById('btn-lightbox-delete').addEventListener('click', (e) => {
+        e.stopPropagation();
+        requireMathSolved(() => {
+          const item = state.lightboxItems[state.lightboxIndex];
+          if (!item) return;
+          const pony = getPonyById(item.ponyId);
+          if (pony && Array.isArray(pony.photos)) {
+            pony.photos = pony.photos.filter(p => p.id !== item.id);
+            saveState();
+            renderGallery();
+            showToast('Photo supprimée de la galerie');
+            if (state.lightboxItems.length === 0) {
+              closeModal('modal-lightbox');
+            } else {
+              openLightbox(state.lightboxIndex);
+            }
+          }
+        });
+      });
+
+      document.getElementById('btn-new-sortie').addEventListener('click', () => openSortieModal(null));
+      document.getElementById('filter-sortie-pony').addEventListener('change', (e) => {
+        state.filterPonyId = e.target.value;
+        renderSorties();
+      });
+      document.getElementById('filter-sortie-type').addEventListener('change', (e) => {
+        state.filterType = e.target.value;
+        renderSorties();
+      });
+
+      document.getElementById('form-sortie').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!requireMathSolved(() => {})) return;
+
+        const editId = document.getElementById('sortie-id').value;
+        const payload = {
+          ponyId: document.getElementById('sortie-pony').value,
+          date: document.getElementById('sortie-date').value,
+          type: document.getElementById('sortie-type').value,
+          gait: document.getElementById('sortie-gait').value,
+          durationMin: Number(document.getElementById('sortie-duration').value) || 0,
+          distanceKm: Number(document.getElementById('sortie-distance').value) || 0,
+          weather: document.getElementById('sortie-weather').value,
+          notes: document.getElementById('sortie-notes').value.trim()
+        };
+
+        if (editId) {
+          const idx = state.sorties.findIndex(s => s.id === editId);
+          if (idx !== -1) state.sorties[idx] = { ...state.sorties[idx], ...payload };
+          showToast('Sortie mise à jour ✨');
+        } else {
+          state.sorties.unshift({ id: 'sortie-' + Date.now(), ...payload });
+          showToast('Nouvelle sortie enregistrée 🐴');
+        }
+
+        saveState();
+        renderSorties();
+        closeModal('modal-sortie');
+      });
+
+      document.getElementById('btn-new-pony').addEventListener('click', () => openPonyModal(null));
+      document.getElementById('btn-delete-pony-inside').addEventListener('click', () => {
+        const ponyId = document.getElementById('pony-id').value;
+        if (ponyId) {
+          closeModal('modal-pony');
+          askDeleteConfirmation('pony', ponyId);
+        }
+      });
+
+      document.getElementById('form-pony').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!requireMathSolved(() => {})) return;
+
+        const editId = document.getElementById('pony-id').value;
+        const payload = {
+          name: document.getElementById('pony-name').value.trim(),
+          breed: document.getElementById('pony-breed').value.trim(),
+          birthYear: Number(document.getElementById('pony-birth').value) || null,
+          heightCm: Number(document.getElementById('pony-height').value) || null,
+          badge: document.getElementById('pony-badge').value,
+          temperament: document.getElementById('pony-temperament').value.trim(),
+          careNotes: document.getElementById('pony-care').value.trim(),
+          photos: [...state.modalDraftPhotos]
+        };
+
+        if (editId) {
+          const idx = state.ponies.findIndex(p => p.id === editId);
+          if (idx !== -1) state.ponies[idx] = { ...state.ponies[idx], ...payload };
+          showToast(`Fiche de ${payload.name} mise à jour ✨`);
+        } else {
+          state.ponies.push({
+            id: 'pony-' + Date.now(),
+            ...payload,
+            ration: {
+              morning: '1,5 L granulés',
+              evening: '1,5 L granulés',
+              hay: '5 kg/jour',
+              supplements: 'Pierre à sel',
+              pasture: 'Demi-journée au pré'
+            }
+          });
+          showToast(`${payload.name} ajouté à l'écurie 🐴`);
+        }
+
+        saveState();
+        renderPonies();
+        closeModal('modal-pony');
+      });
+
+      document.getElementById('form-ration').addEventListener('submit', (e) => {
+        e.preventDefault();
+        if (!requireMathSolved(() => {})) return;
+
+        const ponyId = document.getElementById('ration-pony-id').value;
+        const idx = state.ponies.findIndex(p => p.id === ponyId);
+        if (idx !== -1) {
+          state.ponies[idx].ration = {
+            morning: document.getElementById('ration-morning').value.trim(),
+            evening: document.getElementById('ration-evening').value.trim(),
+            hay: document.getElementById('ration-hay').value.trim(),
+            supplements: document.getElementById('ration-supplements').value.trim(),
+            pasture: document.getElementById('ration-pasture').value
+          };
+          saveState();
+          renderAlimentation();
+          showToast(`Ration de ${state.ponies[idx].name} enregistrée 🌾`);
+        }
+        closeModal('modal-ration');
+      });
+
+      document.getElementById('btn-reset-feeding').addEventListener('click', () => {
+        requireMathSolved(() => {
+          const key = toDateKey(new Date());
+          state.feedingStatus[key] = {};
+          saveState();
+          renderAlimentation();
+          showToast('Suivi des repas réinitialisé pour aujourd’hui');
+        });
+      });
+
+      document.getElementById('btn-execute-delete').addEventListener('click', () => {
+        if (!state.pendingDelete || !isTodayMathSolved()) return;
+        const { type, id } = state.pendingDelete;
+        if (type === 'sortie') {
+          state.sorties = state.sorties.filter(s => s.id !== id);
+          saveState();
+          renderSorties();
+          showToast('Sortie supprimée');
+        } else if (type === 'pony') {
+          state.ponies = state.ponies.filter(p => p.id !== id);
+          saveState();
+          renderPonies();
+          showToast('Poney supprimé');
+        }
+        state.pendingDelete = null;
+        closeModal('modal-confirm-delete');
+      });
+
+      document.getElementById('btn-open-backup').addEventListener('click', () => openModal('modal-backup'));
+      document.getElementById('btn-export-json').addEventListener('click', exportCarnetJSON);
+      document.getElementById('input-import-json').addEventListener('change', (e) => {
+        if (e.target.files && e.target.files[0]) {
+          importCarnetJSON(e.target.files[0]);
+          e.target.value = '';
+        }
+      });
+    }
+
+    // -------------------- DÉMARRAGE --------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadState();
+      bindEvents();
+      updateMathGuardUI();
+      switchTab('sorties');
+
+      if (!isTodayMathSolved()) {
+        openMathModal();
+      }
+    });
+  </script>
+</body>
+</html>
