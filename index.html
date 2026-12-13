@@ -53,7 +53,6 @@
       overflow-x: hidden;
     }
 
-    /* Évite le zoom automatique iOS/Android sur focus d'un champ sur écrans étroits */
     @media screen and (max-width: 639px) {
       input[type="text"],
       input[type="number"],
@@ -81,7 +80,6 @@
       padding-top: max(0.875rem, env(safe-area-inset-top));
     }
 
-    /* Espace généreux en bas pour la barre mobile + barre de gestes/boutons Samsung S9 */
     .safe-bottom {
       padding-bottom: max(6.5rem, calc(5.5rem + env(safe-area-inset-bottom)));
     }
@@ -115,7 +113,6 @@
 </head>
 <body class="app-shell bg-[#FAF7F2] dark:bg-[#14100C] text-stone-900 dark:text-stone-100 antialiased selection:bg-amber-800 selection:text-white transition-colors duration-200">
 
-  <!-- Conteneur global centré (optimisé bords incurvés S9 en portrait) -->
   <div class="max-w-3xl mx-auto app-shell flex flex-col relative">
 
     <!-- ==================== NAVIGATION HAUTE ==================== -->
@@ -140,7 +137,6 @@
       </div>
 
       <div class="flex items-center gap-1.5 w-full sm:w-auto justify-between sm:justify-end">
-        <!-- Bouton statut Défi Maths 6e -->
         <button id="btn-open-math" type="button" aria-label="Défi mathématiques quotidien 6e"
           class="flex items-center gap-1.5 px-3 py-2 rounded-2xl border text-xs font-semibold transition active:scale-95 min-h-[40px]">
           <span id="math-nav-icon" class="material-symbols-rounded text-[18px]">calculate</span>
@@ -148,13 +144,11 @@
         </button>
 
         <div class="flex items-center gap-1.5">
-          <!-- Bouton bascule thème Lin Clair / Écurie Nuit -->
           <button id="btn-toggle-theme" type="button" aria-label="Changer le thème clair ou nuit" title="Mode Lin / Écurie nuit"
             class="p-2 rounded-2xl bg-white dark:bg-[#221B15] hover:bg-[#F3ECE1] dark:hover:bg-[#31261D] border border-[#E6DCCB] dark:border-[#3B2F24] text-stone-700 dark:text-stone-200 transition active:scale-95 min-w-[40px] min-h-[40px] flex items-center justify-center">
             <span id="theme-toggle-icon" class="material-symbols-rounded text-[19px]">dark_mode</span>
           </button>
 
-          <!-- Bouton Sauvegarde / Export-Import -->
           <button id="btn-open-backup" type="button" aria-label="Sauvegarde et restauration des données"
             class="flex items-center gap-1 px-2.5 sm:px-3 py-2 rounded-2xl bg-white dark:bg-[#221B15] hover:bg-[#F3ECE1] dark:hover:bg-[#31261D] border border-[#E6DCCB] dark:border-[#3B2F24] text-xs font-semibold text-stone-700 dark:text-stone-200 transition active:scale-95 min-h-[40px]">
             <span class="material-symbols-rounded text-[18px] text-[#854D0E] dark:text-amber-400">save</span>
@@ -203,7 +197,6 @@
           </button>
         </div>
 
-        <!-- Statistiques rapides -->
         <div class="grid grid-cols-3 gap-2 sm:gap-3">
           <div class="bg-white dark:bg-[#221B15] rounded-2xl p-3 sm:p-3.5 border border-[#E6DCCB] dark:border-[#3B2F24]">
             <div class="flex items-center gap-1 text-stone-600 dark:text-stone-400 text-[11px] font-medium">
@@ -230,7 +223,6 @@
           </div>
         </div>
 
-        <!-- Filtres par poney et type de sortie -->
         <div class="bg-[#F3ECE1] dark:bg-[#221B15] rounded-2xl p-3 border border-[#E6DCCB] dark:border-[#3B2F24]">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
             <div>
@@ -256,7 +248,6 @@
           </div>
         </div>
 
-        <!-- Liste des sorties -->
         <div id="sorties-list" class="space-y-3"></div>
       </section>
 
@@ -295,7 +286,6 @@
           </div>
         </div>
 
-        <!-- Grille des photos de tous les poneys -->
         <div id="gallery-grid" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5 sm:gap-3"></div>
       </section>
 
@@ -313,7 +303,6 @@
           </button>
         </div>
 
-        <!-- Barre de progression des repas du jour -->
         <div class="bg-[#E7EFE8] dark:bg-[#1A261C] rounded-2xl p-3.5 sm:p-4 border border-emerald-800/20 dark:border-emerald-700/30 flex items-center justify-between gap-3">
           <div class="space-y-1.5 flex-1 min-w-0">
             <div class="flex items-center justify-between gap-2 text-xs font-bold text-[#1E4620] dark:text-emerald-200">
@@ -356,7 +345,6 @@
 
   </div>
 
-  <!-- Input fichier caché pour l'ajout rapide de photo depuis une carte poney -->
   <input id="quick-pony-photo-input" type="file" accept="image/*" multiple class="hidden" />
 
   <!-- ==================== MODALE 0 : DÉFI MATHÉMATIQUES QUOTIDIEN (NIVEAU 6E) ==================== -->
@@ -512,7 +500,7 @@
 
         <div>
           <label for="sortie-notes" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Notes de séance &amp; sensations</label>
-          <textarea id="sortie-notes" rows="3" placeholder="Ex: Super calme sur les chemins de Mouzeil..."
+          <textarea id="sortie-notes" rows="3" placeholder="Ex: Balade autour de Mouzeil..."
             class="w-full p-3.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm focus:outline-none focus:ring-2 focus:ring-amber-700/50 resize-none"></textarea>
         </div>
 
@@ -594,7 +582,6 @@
             class="w-full p-3.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm focus:outline-none focus:ring-2 focus:ring-amber-700/50 resize-none"></textarea>
         </div>
 
-        <!-- Section Photos du Poney dans la modale d'édition -->
         <div class="rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] p-3.5 border border-[#E6DCCB] dark:border-[#3B2F24] space-y-3">
           <div class="flex items-center justify-between gap-2">
             <div class="min-w-0">
@@ -650,7 +637,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="ration-morning" class="block text-xs font-semibold text-stone-700 dark:text-stone-300 mb-1">Ration du matin</label>
-            <input id="ration-morning" type="text" placeholder="Ex: 1,5 L floconnés sans avoine"
+            <input id="ration-morning" type="text" placeholder="Ex: 1,5 L floconnés"
               class="w-full px-3.5 py-2.5 rounded-2xl bg-[#FAF7F2] dark:bg-[#14100C] border border-[#E6DCCB] dark:border-[#3B2F24] text-sm font-medium focus:outline-none focus:ring-2 focus:ring-emerald-700/50" />
           </div>
           <div>
@@ -733,6 +720,12 @@
           <span>Importer une sauvegarde (.json)</span>
           <input id="input-import-json" type="file" accept=".json,application/json" class="hidden" />
         </label>
+
+        <button id="btn-clear-all-data" type="button"
+          class="w-full py-2.5 px-4 rounded-2xl bg-red-50 dark:bg-red-950/50 hover:bg-red-100 text-red-700 dark:text-red-300 border border-red-700/20 text-xs font-semibold flex items-center justify-center gap-1.5 transition min-h-[40px]">
+          <span class="material-symbols-rounded text-[16px]">delete_sweep</span>
+          <span>Vider poneys &amp; sorties</span>
+        </button>
       </div>
     </div>
   </div>
@@ -813,7 +806,7 @@
 
   <!-- ==================== LOGIQUE JAVASCRIPT ==================== -->
   <script>
-    const STORAGE_KEY = 'carnet_equestre_mouzeil_v1';
+    const STORAGE_KEY = 'carnet_equestre_mouzeil_v2_empty';
     const THEME_STORAGE_KEY = 'carnet_equestre_theme_v1';
 
     const state = {
@@ -1038,111 +1031,12 @@
       return false;
     }
 
-    // -------------------- DONNÉES INITIALES --------------------
+    // -------------------- DONNÉES INITIALES VIDES --------------------
     function getDefaultData() {
-      const today = toDateKey(new Date());
-      const yesterday = toDateKey(new Date(Date.now() - 86400000));
-      const fourDaysAgo = toDateKey(new Date(Date.now() - 4 * 86400000));
-
       return {
-        ponies: [
-          {
-            id: 'pony-1',
-            name: 'Noisette',
-            breed: 'Bai • Connemara',
-            birthYear: 2015,
-            heightCm: 144,
-            badge: '🐴',
-            temperament: 'Volontaire et généreuse • Tous niveaux',
-            careNotes: 'Ferrure antérieure toutes les 6 semaines. Ostéopathe vu à l’automne, souple à main gauche.',
-            photos: [],
-            ration: {
-              morning: '1,5 L granulés fibres sans avoine',
-              evening: '1,5 L granulés fibres + huile de lin (20 ml)',
-              hay: '6 kg/jour en filet à foin (prairie naturelle)',
-              supplements: 'CMV minéraux + pierre à sel à disposition',
-              pasture: 'Demi-journée au pré'
-            }
-          },
-          {
-            id: 'pony-2',
-            name: 'Éclair du Bocage',
-            breed: 'Gris pommelé • Poney Français de Selle',
-            birthYear: 2017,
-            heightCm: 147,
-            badge: '🦄',
-            temperament: 'Dynamique et joueur • Galop 4+',
-            careNotes: 'Pieds nus (parage toutes les 7 semaines). Rappels vaccins grippe & rhinopneumonie à jour.',
-            photos: [],
-            ration: {
-              morning: '2 L floconnés énergie modérée',
-              evening: '2 L floconnés + mash tiède le dimanche soir',
-              hay: '7 kg/jour de foin de Crau & prairie',
-              supplements: 'Électrolytes après effort + 2 carottes',
-              pasture: 'Pâture journée complète'
-            }
-          },
-          {
-            id: 'pony-3',
-            name: 'Biscotte',
-            breed: 'Alezan crins lavés • Shetland',
-            birthYear: 2013,
-            heightCm: 105,
-            badge: '🌾',
-            temperament: 'Malin et très doux • Idéal enfants & longues rênes',
-            careNotes: 'Sensible à l’herbe riche au printemps. Parage régulier, vermifuge saisonnier effectué.',
-            photos: [],
-            ration: {
-              morning: '1 poignée de bouchons de foin réhydratés',
-              evening: '1 poignée de bouchons de foin + CMV',
-              hay: '2,5 kg/jour rationnés en filet',
-              supplements: 'Pierre à sel pure + 1 pomme coupée',
-              pasture: 'Accès herbe limité (panier)'
-            }
-          }
-        ],
-        sorties: [
-          {
-            id: 'sortie-1',
-            ponyId: 'pony-1',
-            date: today,
-            type: 'Balade',
-            gait: 'Pas & Trot',
-            durationMin: 60,
-            distanceKm: 7.4,
-            weather: 'Nuageux',
-            notes: 'Jolie boucle autour des chemins creux de Mouzeil. Noisette très attentive et calme.'
-          },
-          {
-            id: 'sortie-2',
-            ponyId: 'pony-2',
-            date: yesterday,
-            type: 'Obstacle',
-            gait: "Enchaînement d'obstacles",
-            durationMin: 50,
-            distanceKm: 3.2,
-            weather: 'Frais / Sec',
-            notes: 'Séance de gymnastique sur cavalettis et petit vertical à 75 cm. Très franc à l’abord.'
-          },
-          {
-            id: 'sortie-3',
-            ponyId: 'pony-3',
-            date: fourDaysAgo,
-            type: 'Longe',
-            gait: 'Travail sur le plat',
-            durationMin: 30,
-            distanceKm: 1.8,
-            weather: 'Ensoleillé',
-            notes: 'Travail aux longues rênes et transitions pas-trot à la voix.'
-          }
-        ],
-        feedingStatus: {
-          [today]: {
-            'pony-1': true,
-            'pony-2': false,
-            'pony-3': false
-          }
-        },
+        ponies: [],
+        sorties: [],
+        feedingStatus: {},
         mathCompletedDates: {}
       };
     }
@@ -1338,7 +1232,7 @@
       const prevVal = filterPonySel.value;
       filterPonySel.innerHTML = `<option value="">Tous les poneys</option>` +
         state.ponies.map(p => `<option value="${p.id}">${escapeHTML(p.name)}</option>`).join('');
-      filterPonySel.value = prevVal;
+      filterPonySel.value = state.filterPonyId || prevVal || '';
 
       const filtered = state.sorties
         .filter(s => {
@@ -1364,14 +1258,14 @@
           <div class="bg-white dark:bg-[#221B15] rounded-3xl p-8 text-center border border-dashed border-[#E6DCCB] dark:border-[#3B2F24] space-y-2">
             <span class="material-symbols-rounded text-4xl text-amber-700/50 dark:text-amber-500/50">route</span>
             <p class="text-sm font-bold text-stone-900 dark:text-stone-100">Aucune sortie enregistrée</p>
-            <p class="text-xs text-stone-600 dark:text-stone-400">Cliquez sur « Nouvelle sortie » pour noter votre séance du jour.</p>
+            <p class="text-xs text-stone-600 dark:text-stone-400">Cliquez sur « Nouvelle sortie » pour ajouter votre première séance.</p>
           </div>`;
         return;
       }
 
       container.innerHTML = filtered.map(sortie => {
         const pony = getPonyById(sortie.ponyId);
-        const ponyName = pony ? pony.name : 'Poney supprimé';
+        const ponyName = pony ? pony.name : 'Poney';
         const ponyBadge = pony ? pony.badge : '🐴';
         const badgeCls = getSortieBadgeStyle(sortie.type);
 
@@ -1394,11 +1288,11 @@
 
               <div class="flex items-center gap-1 shrink-0">
                 <button type="button" data-btn-edit-sortie="${sortie.id}" aria-label="Modifier la sortie"
-                  class="p-1.5 rounded-xl text-stone-400 hover:text-[#854D0E] dark:hover:text-amber-400 hover:bg-[#F3ECE1] dark:hover:bg-[#31261D] transition min-w-[36px] min-h-[36px] flex items-center justify-center">
+                  class="p-1.5 rounded-xl text-stone-500 hover:text-[#854D0E] dark:hover:text-amber-400 hover:bg-[#F3ECE1] dark:hover:bg-[#31261D] transition min-w-[36px] min-h-[36px] flex items-center justify-center">
                   <span class="material-symbols-rounded text-[18px]">edit</span>
                 </button>
                 <button type="button" data-btn-del-sortie="${sortie.id}" aria-label="Supprimer la sortie"
-                  class="p-1.5 rounded-xl text-stone-400 hover:text-red-700 hover:bg-red-100 dark:hover:bg-red-950 transition min-w-[36px] min-h-[36px] flex items-center justify-center">
+                  class="p-1.5 rounded-xl text-stone-500 hover:text-red-700 hover:bg-red-100 dark:hover:bg-red-950 transition min-w-[36px] min-h-[36px] flex items-center justify-center">
                   <span class="material-symbols-rounded text-[18px]">delete</span>
                 </button>
               </div>
@@ -1461,7 +1355,7 @@
           <div class="col-span-full bg-white dark:bg-[#221B15] rounded-3xl p-8 text-center border border-dashed border-[#E6DCCB] dark:border-[#3B2F24] space-y-2">
             <span class="material-symbols-rounded text-4xl text-amber-700/50 dark:text-amber-500/50">pets</span>
             <p class="text-sm font-bold text-stone-900 dark:text-stone-100">Aucun poney enregistré</p>
-            <p class="text-xs text-stone-600 dark:text-stone-400">Ajoutez votre premier compagnon pour suivre ses sorties et ses rations.</p>
+            <p class="text-xs text-stone-600 dark:text-stone-400">Cliquez sur « Ajouter » pour créer votre première fiche poney.</p>
           </div>`;
         return;
       }
@@ -1503,9 +1397,10 @@
                       class="p-2 rounded-xl bg-[#E7EFE8] dark:bg-[#1A261C] hover:bg-[#234229] hover:text-amber-50 text-[#1E4620] dark:text-emerald-300 border border-emerald-800/20 dark:border-emerald-700/30 transition active:scale-90 min-w-[38px] min-h-[38px] flex items-center justify-center">
                       <span class="material-symbols-rounded text-[19px]">photo_camera</span>
                     </button>
-                    <span class="p-2 rounded-xl bg-[#FAF7F2] dark:bg-[#14100C] text-[#854D0E] dark:text-amber-400 border border-[#E6DCCB] dark:border-[#3B2F24] min-w-[38px] min-h-[38px] flex items-center justify-center">
+                    <button type="button" data-btn-edit-pony="${pony.id}" title="Modifier ${escapeHTML(pony.name)}" aria-label="Modifier le poney"
+                      class="p-2 rounded-xl bg-[#FAF7F2] dark:bg-[#14100C] hover:bg-[#F3ECE1] text-[#854D0E] dark:text-amber-400 border border-[#E6DCCB] dark:border-[#3B2F24] min-w-[38px] min-h-[38px] flex items-center justify-center">
                       <span class="material-symbols-rounded text-[19px]">edit</span>
-                    </span>
+                    </button>
                   </div>
                 </div>
 
@@ -1545,9 +1440,17 @@
         });
       });
 
+      container.querySelectorAll('[data-btn-edit-pony]').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const ponyId = btn.dataset.btnEditPony;
+          requireMathSolved(() => openPonyModal(ponyId));
+        });
+      });
+
       container.querySelectorAll('.pony-card').forEach(card => {
         card.addEventListener('click', (e) => {
-          if (e.target.closest('[data-quick-photo-pony]')) return;
+          if (e.target.closest('[data-quick-photo-pony], [data-btn-edit-pony]')) return;
           const ponyId = card.dataset.editPony;
           requireMathSolved(() => openPonyModal(ponyId));
         });
@@ -1599,7 +1502,7 @@
             <div>
               <p class="text-sm font-bold text-stone-900 dark:text-stone-100">Aucune photo dans la galerie</p>
               <p class="text-xs text-stone-600 dark:text-stone-400 max-w-xs mx-auto mt-1">
-                Appuyez sur l'icône appareil photo <span class="font-semibold text-[#1E4620] dark:text-emerald-400">📷</span> d'un poney dans « Mes Poneys ».
+                Ajoutez d'abord un poney puis utilisez l'icône appareil photo <span class="font-semibold text-[#1E4620] dark:text-emerald-400">📷</span>.
               </p>
             </div>
             <button type="button" id="btn-go-poneys-from-gallery"
@@ -1689,8 +1592,8 @@
         const r = pony.ration || {
           morning: 'Non renseigné',
           evening: 'Non renseigné',
-          hay: 'Foin à volonté',
-          supplements: 'Pierre à sel',
+          hay: 'Non renseigné',
+          supplements: 'Non renseigné',
           pasture: 'Demi-journée au pré'
         };
 
@@ -1830,8 +1733,6 @@
     }
 
     function openSortieModal(editId = null) {
-      if (!requireMathSolved(() => openSortieModal(editId))) return;
-
       if (state.ponies.length === 0) {
         showToast("Ajoutez d'abord un poney dans « Mes Poneys »");
         switchTab('poneys');
@@ -1900,8 +1801,6 @@
     }
 
     function openPonyModal(editId = null) {
-      if (!requireMathSolved(() => openPonyModal(editId))) return;
-
       const titleEl = document.getElementById('modal-pony-title');
       const delBtn = document.getElementById('btn-delete-pony-inside');
 
@@ -1924,8 +1823,8 @@
         document.getElementById('pony-id').value = '';
         document.getElementById('pony-name').value = '';
         document.getElementById('pony-breed').value = '';
-        document.getElementById('pony-birth').value = 2018;
-        document.getElementById('pony-height').value = 140;
+        document.getElementById('pony-birth').value = '';
+        document.getElementById('pony-height').value = '';
         document.getElementById('pony-badge').value = '🐴';
         document.getElementById('pony-temperament').value = '';
         document.getElementById('pony-care').value = '';
@@ -1938,8 +1837,6 @@
     }
 
     function openRationModal(ponyId) {
-      if (!requireMathSolved(() => openRationModal(ponyId))) return;
-
       const p = getPonyById(ponyId);
       if (!p) return;
       const r = p.ration || {};
@@ -1956,8 +1853,6 @@
     }
 
     function askDeleteConfirmation(type, id) {
-      if (!requireMathSolved(() => askDeleteConfirmation(type, id))) return;
-
       state.pendingDelete = { type, id };
       if (type === 'pony') {
         const p = getPonyById(id);
@@ -1970,7 +1865,7 @@
       openModal('modal-confirm-delete');
     }
 
-    // -------------------- EXPORT / IMPORT JSON --------------------
+    // -------------------- EXPORT / IMPORT / RAZ JSON --------------------
     function exportCarnetJSON() {
       const payload = {
         app: 'CarnetEquestreMouzeil44',
@@ -2016,6 +1911,18 @@
       reader.readAsText(file);
     }
 
+    function clearPoniesAndSorties() {
+      state.ponies = [];
+      state.sorties = [];
+      state.feedingStatus = {};
+      state.filterPonyId = '';
+      state.filterGalleryPonyId = '';
+      saveState();
+      switchTab(state.activeTab);
+      closeModal('modal-backup');
+      showToast('Poneys et sorties vidés');
+    }
+
     // -------------------- ÉVÉNEMENTS --------------------
     function bindEvents() {
       document.getElementById('btn-toggle-theme').addEventListener('click', () => {
@@ -2056,7 +1963,7 @@
           if (typeof state.pendingActionAfterMath === 'function') {
             const nextAction = state.pendingActionAfterMath;
             state.pendingActionAfterMath = null;
-            nextAction();
+            setTimeout(() => nextAction(), 50);
           }
         } else {
           feedback.className = 'rounded-2xl p-3 text-xs font-semibold bg-red-100 dark:bg-red-950 text-red-800 dark:text-red-200 border border-red-700/30';
@@ -2158,7 +2065,9 @@
         });
       });
 
-      document.getElementById('btn-new-sortie').addEventListener('click', () => openSortieModal(null));
+      document.getElementById('btn-new-sortie').addEventListener('click', () => {
+        requireMathSolved(() => openSortieModal(null));
+      });
       document.getElementById('filter-sortie-pony').addEventListener('change', (e) => {
         state.filterPonyId = e.target.value;
         renderSorties();
@@ -2170,7 +2079,10 @@
 
       document.getElementById('form-sortie').addEventListener('submit', (e) => {
         e.preventDefault();
-        if (!requireMathSolved(() => {})) return;
+        if (!isTodayMathSolved()) {
+          openMathModal();
+          return;
+        }
 
         const editId = document.getElementById('sortie-id').value;
         const payload = {
@@ -2198,18 +2110,23 @@
         closeModal('modal-sortie');
       });
 
-      document.getElementById('btn-new-pony').addEventListener('click', () => openPonyModal(null));
+      document.getElementById('btn-new-pony').addEventListener('click', () => {
+        requireMathSolved(() => openPonyModal(null));
+      });
       document.getElementById('btn-delete-pony-inside').addEventListener('click', () => {
         const ponyId = document.getElementById('pony-id').value;
         if (ponyId) {
           closeModal('modal-pony');
-          askDeleteConfirmation('pony', ponyId);
+          requireMathSolved(() => askDeleteConfirmation('pony', ponyId));
         }
       });
 
       document.getElementById('form-pony').addEventListener('submit', (e) => {
         e.preventDefault();
-        if (!requireMathSolved(() => {})) return;
+        if (!isTodayMathSolved()) {
+          openMathModal();
+          return;
+        }
 
         const editId = document.getElementById('pony-id').value;
         const payload = {
@@ -2232,10 +2149,10 @@
             id: 'pony-' + Date.now(),
             ...payload,
             ration: {
-              morning: '1,5 L granulés',
-              evening: '1,5 L granulés',
-              hay: '5 kg/jour',
-              supplements: 'Pierre à sel',
+              morning: '',
+              evening: '',
+              hay: '',
+              supplements: '',
               pasture: 'Demi-journée au pré'
             }
           });
@@ -2249,7 +2166,10 @@
 
       document.getElementById('form-ration').addEventListener('submit', (e) => {
         e.preventDefault();
-        if (!requireMathSolved(() => {})) return;
+        if (!isTodayMathSolved()) {
+          openMathModal();
+          return;
+        }
 
         const ponyId = document.getElementById('ration-pony-id').value;
         const idx = state.ponies.findIndex(p => p.id === ponyId);
@@ -2298,6 +2218,9 @@
 
       document.getElementById('btn-open-backup').addEventListener('click', () => openModal('modal-backup'));
       document.getElementById('btn-export-json').addEventListener('click', exportCarnetJSON);
+      document.getElementById('btn-clear-all-data').addEventListener('click', () => {
+        requireMathSolved(() => clearPoniesAndSorties());
+      });
       document.getElementById('input-import-json').addEventListener('change', (e) => {
         if (e.target.files && e.target.files[0]) {
           importCarnetJSON(e.target.files[0]);
